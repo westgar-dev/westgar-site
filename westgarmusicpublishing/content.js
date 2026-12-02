@@ -23,6 +23,32 @@ window.WMP = {
   // TODO: create this address (or an alias) in Google Workspace before launch
   email: "publishing@westgar.net",
 
+  // Recording artists whose releases are in the catalog
+  artists: {
+    chipi: { name: "Jose 'Chipi' Estrada", spotify: "https://open.spotify.com/artist/3pIvwghSucBVbwWmtRfe1v" },
+    sise:  { name: "Sis\u00e9", spotify: "https://open.spotify.com/artist/7k0R5NCQTlni4O8lNJohrF" }
+  },
+
+  // Releases, newest first. Shown as a grid in the Catalog section.
+  //   artist    - key from `artists` above
+  //   with      - other credited artists, if any
+  //   type      - "Single", "EP" or "Album"
+  //   tracks    - number of songs
+  //   cover     - artwork image (put files in westgarmusicpublishing/images/covers/), or null for the placeholder
+  //   link      - the release's own Spotify link; until it's set, the card links to the artist page
+  //   clearance - "one-stop", "co-published" or null (shows no label)
+  releases: [
+    { title: "Home", artist: "chipi", with: "ELATA", type: "Single", year: 2024, tracks: 1, cover: null, link: null, clearance: null },
+    { title: "Esperanza", artist: "chipi", with: "Juan Abella", type: "Single", year: 2023, tracks: 1, cover: null, link: null, clearance: null },
+    { title: "Nankurunaisa", artist: "chipi", type: "Single", year: 2023, tracks: 1, cover: null, link: null, clearance: null },
+    { title: "De Tierra a Polvo", artist: "chipi", type: "Single", year: 2020, tracks: 1, cover: null, link: null, clearance: null },
+    { title: "Jaloguin", subtitle: "Original Motion Picture Soundtrack", artist: "chipi", type: "EP", year: 2020, tracks: 5, cover: null, link: null, clearance: null },
+    { title: "Death Spinner", subtitle: "Original Motion Picture Soundtrack", artist: "chipi", type: "EP", year: 2018, tracks: 4, cover: null, link: null, clearance: null },
+    { title: "Metaphora", subtitle: "Original Animated Film Soundtrack", artist: "chipi", type: "Single", year: 2015, tracks: 1, cover: null, link: null, clearance: null },
+    { title: "El Fin de P", subtitle: "Original Motion Picture Soundtrack", artist: "chipi", type: "EP", year: 2014, tracks: 4, cover: null, link: null, clearance: null }
+  ],
+
+  // Individual songs for sync (optional, for a future supervisor list)
   catalog: [],
 
   writers: [
@@ -53,7 +79,14 @@ window.WMP = {
 
       catalogTitle: "Catalog",
       catalogIntro:
-        "Music written for picture and for records, across score, song and production music.",
+        "Releases published by Westgar Music Publishing, from film and animation scores to singles.",
+      releasesListen: "Listen on Spotify",
+      releasesWith: "with",
+      releasesSongs: "songs",
+      releasesSong: "song",
+      clearanceLabels: { "one-stop": "One-stop", "co-published": "Co-published" },
+      requestTitle: "Need something for a scene?",
+      requestBody: "Tell us about your project and we'll put together a private playlist from the catalog.",
       catalogEmptyTitle: "Listening is coming online",
       catalogEmptyBody:
         "The catalog isn't streaming here yet. Tell us about your project and we'll put together a private playlist for it.",

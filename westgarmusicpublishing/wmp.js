@@ -62,15 +62,58 @@
     renderLangSwitch(lang);
   }
 
+  function placeholderCover(r) {
+    var c = el("span", "cover cover-ph");
+    var staff = el("span", "cover-staff");
+    for (var i = 0; i < 5; i++) staff.appendChild(el("i"));
+    c.appendChild(staff);
+    c.appendChild(el("span", "cover-title", r.title));
+    c.appendChild(el("span", "cover-year", String(r.year)));
+    return c;
+  }
+
+  function renderReleases(box) {
+    var list = W.releases || [];
+    if (!list.length) return false;
+    var ul = el("ul", "releases");
+    list.forEach(function (r) {
+      var artist = (W.artists && W.artists[r.artist]) || { name: "" };
+      var href = r.link || artist.spotify;
+      var li = el("li", "release");
+      var a = el(href ? "a" : "div", "release-inner");
+      if (href) { a.href = href; a.target = "_blank"; a.rel = "noopener"; }
+      if (r.cover) {
+        var img = el("img", "cover"); img.src = r.cover; img.alt = ""; img.loading = "lazy"; img.width = 400; img.height = 400;
+        a.appendChild(img);
+      } else a.appendChild(placeholderCover(r));
+      if (r.clearance && t.clearanceLabels && t.clearanceLabels[r.clearance]) {
+        a.appendChild(el("span", "clearance clearance-" + r.clearance, t.clearanceLabels[r.clearance]));
+      }
+      var title = el("span", "release-title", r.title);
+      a.appendChild(title);
+      if (r.subtitle) a.appendChild(el("span", "release-sub", r.subtitle));
+      var who = artist.name + (r.with ? " " + t.releasesWith + " " + r.with : "");
+      a.appendChild(el("span", "release-artist", who));
+      var count = r.tracks ? " \u00b7 " + r.tracks + " " + (r.tracks === 1 ? t.releasesSong : t.releasesSongs) : "";
+      a.appendChild(el("span", "release-meta", r.type + " \u00b7 " + r.year + count));
+      if (href) a.setAttribute("aria-label", r.title + ", " + who + ". " + t.releasesListen);
+      li.appendChild(a);
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+    return true;
+  }
+
   function renderCatalog() {
     var box = document.getElementById("catalog-body");
     if (!box) return;
     box.innerHTML = "";
+    var hasReleases = renderReleases(box);
     if (!W.catalog || !W.catalog.length) {
-      var e = el("div", "empty");
+      var e = el("div", "empty" + (hasReleases ? " empty-after" : ""));
       var txt = el("div");
-      txt.appendChild(el("h3", null, t.catalogEmptyTitle));
-      txt.appendChild(el("p", null, t.catalogEmptyBody));
+      txt.appendChild(el("h3", null, hasReleases ? t.requestTitle : t.catalogEmptyTitle));
+      txt.appendChild(el("p", null, hasReleases ? t.requestBody : t.catalogEmptyBody));
       var a = el("a", "btn btn-solid", t.catalogEmptyAction);
       a.href = "#licensing";
       a.addEventListener("click", function () {

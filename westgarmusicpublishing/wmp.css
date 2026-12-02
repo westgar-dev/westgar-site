@@ -114,6 +114,33 @@ a:hover { color: var(--graphite); }
 .empty h3 { margin: 0 0 8px; font-weight: 300; font-size: 24px; }
 .empty p { margin: 0; color: var(--graphite); max-width: 46ch; }
 
+/* Catalog: releases grid */
+.releases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 32px 20px; }
+.release-inner { position: relative; display: flex; flex-direction: column; gap: 2px; color: var(--ink); text-decoration: none; }
+.cover { display: block; width: 100%; aspect-ratio: 1; height: auto; object-fit: cover; border-radius: 2px; margin-bottom: 12px; transition: transform 240ms cubic-bezier(.2,.7,.2,1), box-shadow 240ms ease; }
+.cover-ph {
+  position: relative; overflow: hidden; background: #F1F1EC; box-shadow: inset 0 0 0 1px var(--rule);
+  display: flex; flex-direction: column; justify-content: flex-end; padding: 14px;
+}
+.cover-staff { position: absolute; left: 0; right: 0; top: 22%; height: 26%; display: flex; flex-direction: column; justify-content: space-between; }
+.cover-staff i { display: block; height: 1px; background: #DADBD5; }
+.cover-title { position: relative; font-weight: 300; font-size: 19px; line-height: 1.15; color: var(--ink); }
+.cover-year { position: relative; margin-top: 4px; font-size: 12px; letter-spacing: 0.08em; color: var(--soft); }
+.release-title { font-weight: 400; font-size: 17px; line-height: 1.25; }
+.release-sub { font-size: 13px; color: var(--graphite); line-height: 1.35; }
+.release-artist { font-size: 14px; color: var(--graphite); margin-top: 2px; }
+.release-meta { font-size: 13px; color: var(--soft); }
+.clearance {
+  position: absolute; top: 10px; left: 10px; z-index: 1;
+  font-size: 11px; letter-spacing: 0.06em; padding: 4px 9px; border-radius: 999px;
+  background: rgba(250,250,247,.92); color: var(--ink); box-shadow: inset 0 0 0 1px var(--rule);
+}
+.clearance-one-stop { background: var(--ink); color: var(--paper); box-shadow: none; }
+a.release-inner:hover .cover { transform: translateY(-4px); box-shadow: 0 14px 28px -18px rgba(38,40,45,.5); }
+a.release-inner:hover .release-title { text-decoration: underline; text-underline-offset: 3px; }
+@media (prefers-reduced-motion: reduce) { a.release-inner:hover .cover { transform: none; } }
+.empty-after { margin-top: 48px; }
+
 /* Catalog: track list (shown when content.js has songs) */
 .tracks { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--rule); }
 .track {
@@ -185,6 +212,8 @@ a:hover { color: var(--graphite); }
   .grid { grid-template-columns: 1fr; }
   .field-wide { grid-column: 1; }
   .empty { grid-template-columns: 1fr; }
+  .releases { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 14px; }
+  .cover-title { font-size: 16px; }
   .track { grid-template-columns: minmax(0, 1fr) auto; }
   .track-meta { grid-column: 1 / -1; grid-row: 2; }
 }
