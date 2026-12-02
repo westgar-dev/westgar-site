@@ -34,7 +34,7 @@ a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
   text-align: center; padding: 72px 24px 48px; max-width: 720px; margin: 0 auto;
 }
 
-.ram { width: 150px; height: auto; margin-bottom: 30px; color: var(--blue); --ram-gap: #FCFBF8; }
+.ram { width: 230px; height: auto; margin-bottom: 30px; color: var(--blue); --ram-gap: #FCFBF8; }
 @media (prefers-reduced-motion: no-preference) {
   .ram { animation: breathe 9s ease-in-out infinite; }
   .page > * { animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both; }
@@ -67,7 +67,7 @@ a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 
 @media (max-width: 640px) {
   .page { padding-top: 56px; }
-  .ram { width: 132px; margin-bottom: 24px; }
+  .ram { width: 190px; margin-bottom: 24px; }
   .facts { flex-direction: column; padding: 12px 0; }
   .facts li + li { border-left: 0; }
   .back { margin-left: 0; flex-basis: 100%; }
