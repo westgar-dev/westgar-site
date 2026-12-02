@@ -78,7 +78,14 @@
         paint(li, d);
         var inner = d.url ? el("a", "row-inner") : el("div", "row-inner");
         if (d.url) inner.href = d.url;
-        inner.appendChild(el("span", "row-tab"));
+        var plate = el("span", "row-plate" + (d.logo ? " has-logo" : ""));
+        plate.style.setProperty("--plate", d.plate || d.color);
+        plate.style.setProperty("--plate-edge", d.logo ? d.color : (d.edge || "transparent"));
+        if (d.logo) {
+          var img = el("img"); img.src = d.logo; img.alt = ""; img.loading = "lazy";
+          plate.appendChild(img);
+        }
+        inner.appendChild(plate);
         inner.appendChild(el("span", "row-name", d.name));
         inner.appendChild(el("span", "row-desc", (t.divisionText && t.divisionText[d.id]) || ""));
         inner.appendChild(el("span", "row-status" + (d.url ? " is-live" : ""), d.url ? t.visit : t.comingSoon));
