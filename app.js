@@ -1,0 +1,105 @@
+/* Westgar site behaviour. Text lives in content.js; this file only renders it. */
+(function () {
+  "use strict";
+  var S = window.SITE;
+  if (!S) return;
+
+  var STORE_KEY = "westgar-lang";
+
+  function pickLang() {
+    var langs = S.languages;
+    var fromUrl = new URLSearchParams(location.search).get("lang");
+    if (fromUrl && langs.indexOf(fromUrl) > -1) return fromUrl;
+    try {
+      var saved = localStorage.getItem(STORE_KEY);
+      if (saved && langs.indexOf(saved) > -1) return saved;
+    } catch (e) {}
+    var nav = (navigator.language || "").slice(0, 2).toLowerCase();
+    if (langs.indexOf(nav) > -1) return nav;
+    return S.defaultLang;
+  }
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function render(lang) {
+    var t = S.text[lang] || S.text[S.defaultLang];
+
+    document.documentElement.lang = lang;
+    var isNotFound = !!document.getElementById("notFoundTitle");
+    document.title = isNotFound ? t.notFoundTitle + " | Westgar" : t.pageTitle;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", t.metaDescription);
+
+    document.querySelectorAll("[data-t]").forEach(function (n) {
+      var key = n.getAttribute("data-t");
+      if (typeof t[key] === "string") n.textContent = t[key];
+    });
+
+    // Directory board
+    var list = document.getElementById("board-list");
+    if (list) {
+      list.innerHTML = "";
+      S.divisions.forEach(function (d) {
+        var li = el("li", "board-row");
+        var inner = d.url ? el("a", "board-link") : el("div", "board-link");
+        if (d.url) inner.href = d.url;
+        inner.appendChild(el("span", "board-name", d.name));
+        inner.appendChild(el("span", "board-desc", (t.divisionText && t.divisionText[d.id]) || ""));
+        inner.appendChild(el("span", "board-status" + (d.url ? " is-live" : ""), d.url ? t.visit : t.comingSoon));
+        li.appendChild(inner);
+        list.appendChild(li);
+      });
+    }
+
+    // About paragraphs
+    var about = document.getElementById("about-body");
+    if (about) {
+      about.innerHTML = "";
+      (t.aboutBody || []).forEach(function (p) { about.appendChild(el("p", null, p)); });
+    }
+
+    // Contact
+    var email = document.getElementById("email");
+    if (email && S.email) { email.href = "mailto:" + S.email; email.textContent = S.email; }
+    var city = document.getElementById("city");
+    if (city) city.textContent = S.city || "";
+
+    // Language switch (shown only when there is more than one language)
+    var box = document.getElementById("lang");
+    if (box) {
+      if (S.languages.length > 1) {
+        box.hidden = false;
+        box.innerHTML = "";
+        S.languages.forEach(function (code) {
+          var b = el("button", "lang-btn", code.toUpperCase());
+          b.type = "button";
+          b.setAttribute("aria-pressed", code === lang ? "true" : "false");
+          b.setAttribute("aria-label", (S.text[code] && S.text[code].langName) || code);
+          b.addEventListener("click", function () {
+            try { localStorage.setItem(STORE_KEY, code); } catch (e) {}
+            render(code);
+          });
+          box.appendChild(b);
+        });
+      } else {
+        box.hidden = true;
+      }
+    }
+
+    // Not-found page text, if present
+    ["notFoundTitle", "notFoundBody", "notFoundLink"].forEach(function (k) {
+      var n = document.getElementById(k);
+      if (n && t[k]) n.textContent = t[k];
+    });
+  }
+
+  var y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
+
+  render(pickLang());
+})();

@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Westgar</title>
+  <meta name="description" content="Westgar is a Los Angeles company in music and sound, and the parent of El Manin Records, Lycaste Skinneri Studio and Westgar Sound Company.">
+  <meta property="og:title" content="Westgar">
+  <meta property="og:description" content="A Los Angeles company in music and sound for picture.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://westgar.net/">
+  <meta name="theme-color" content="#173B33">
+  <link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="wordmark" href="/" aria-label="Westgar home">Westgar</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#divisions" data-t="navDivisions">Divisions</a>
+        <a href="#about" data-t="navAbout">About</a>
+        <a href="#contact" data-t="navContact">Contact</a>
+        <div class="lang" id="lang" hidden></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <h1 id="hero-title" class="hero-mark">Westgar</h1>
+      <p class="hero-line" data-t="heroLine">A Los Angeles company in music and sound for picture, and the home of three independent divisions.</p>
+    </section>
+
+    <section id="divisions" class="directory-section wrap" aria-labelledby="dir-title">
+      <div class="board">
+        <div class="board-head">
+          <h2 id="dir-title" data-t="directoryTitle">Divisions</h2>
+          <p class="board-note" data-t="directoryNote">Each division operates under its own name. Their sites are on the way.</p>
+        </div>
+        <ul class="board-list" id="board-list"></ul>
+      </div>
+    </section>
+
+    <section id="about" class="about wrap" aria-labelledby="about-title">
+      <h2 id="about-title" data-t="aboutTitle">About</h2>
+      <div class="about-body" id="about-body"></div>
+    </section>
+
+    <section id="contact" class="contact wrap" aria-labelledby="contact-title">
+      <h2 id="contact-title" data-t="contactTitle">Contact</h2>
+      <p class="contact-body"><span data-t="contactBody">For business with Westgar or any of its divisions, write to</span> <a class="email" id="email" href="mailto:info@westgar.net">info@westgar.net</a></p>
+      <p class="city" id="city">Los Angeles, California</p>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <p data-t="footerDivisions">El Manin Records, Lycaste Skinneri Studio and Westgar Sound Company are divisions of Westgar.</p>
+      <p>© <span id="year">2026</span> Westgar. <span data-t="footerRights">All rights reserved.</span></p>
+    </div>
+  </footer>
+
+  <script src="content.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
