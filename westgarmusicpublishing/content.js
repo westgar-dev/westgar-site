@@ -28,7 +28,8 @@ window.WMP = {
   //           westgarmusicpublishing/images/artists/), or null for the placeholder
   artists: {
     chipi: { name: "Jose 'Chipi' Estrada", image: null, spotify: "https://open.spotify.com/artist/3pIvwghSucBVbwWmtRfe1v" },
-    sise:  { name: "Sis\u00e9", image: null, spotify: "https://open.spotify.com/artist/7k0R5NCQTlni4O8lNJohrF" }
+    sise:  { name: "Sis\u00e9", image: null, spotify: "https://open.spotify.com/artist/7k0R5NCQTlni4O8lNJohrF" },
+    lostmustangs: { name: "The Lost Mustangs", image: null, spotify: null }
   },
 
   // Artists with more releases than this start folded (a peek of the first row + "Show all")
@@ -43,6 +44,7 @@ window.WMP = {
   //   cover     - artwork image (put files in westgarmusicpublishing/images/covers/), or null for the placeholder
   //   link      - the release's own Spotify link; until it's set, the card links to the artist page
   //   clearance - "one-stop", "co-published" or null (shows no label)
+  //   upcoming  - true for a release that isn't out yet: shows "Coming soon" instead of a year, no link
   releases: [
     { title: "Planets Volume 2", artist: "sise", type: "Single", year: 2025, tracks: 3, cover: null, link: null, clearance: null },
     { title: "Planets Volume 1", artist: "sise", type: "EP", year: 2024, tracks: 5, cover: null, link: null, clearance: null },
@@ -54,7 +56,8 @@ window.WMP = {
     { title: "Jaloguin", subtitle: "Original Motion Picture Soundtrack", artist: "chipi", type: "EP", year: 2020, tracks: 5, cover: null, link: null, clearance: null },
     { title: "Death Spinner", subtitle: "Original Motion Picture Soundtrack", artist: "chipi", type: "EP", year: 2018, tracks: 4, cover: null, link: null, clearance: null },
     { title: "Metaphora", subtitle: "Original Animated Film Soundtrack", artist: "chipi", type: "Single", year: 2015, tracks: 1, cover: null, link: null, clearance: null },
-    { title: "El Fin de P", subtitle: "Original Motion Picture Soundtrack", artist: "chipi", type: "EP", year: 2014, tracks: 4, cover: null, link: null, clearance: null }
+    { title: "El Fin de P", subtitle: "Original Motion Picture Soundtrack", artist: "chipi", type: "EP", year: 2014, tracks: 4, cover: null, link: null, clearance: null },
+    { title: "Upcoming EP", artist: "lostmustangs", type: "EP", year: null, tracks: null, cover: null, link: null, clearance: null, upcoming: true }
   ],
 
   // Individual songs for sync (optional, for a future supervisor list)
@@ -97,6 +100,9 @@ window.WMP = {
         "Releases published by Westgar Music Publishing, from film and animation scores to singles.",
       releasesListen: "Listen on Spotify",
       releasesOne: "release",
+      comingSoon: "Coming soon",
+      upcomingOne: "upcoming release",
+      upcomingMany: "upcoming releases",
       releasesMany: "releases",
       artistSpotify: "Spotify",
       showAll: "Show all {n} releases",
@@ -104,7 +110,8 @@ window.WMP = {
       // Optional one-line description under each artist's name (keys match `artists`)
       artistBios: {
         chipi: "",
-        sise: ""
+        sise: "",
+        lostmustangs: ""
       },
       releasesWith: "with",
       releasesSongs: "songs",

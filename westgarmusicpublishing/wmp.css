@@ -165,6 +165,7 @@ a:hover { color: var(--graphite); }
 .cover-staff { position: absolute; left: 0; right: 0; top: 56%; height: 26%; display: flex; flex-direction: column; justify-content: space-between; }
 .cover-staff i { display: block; height: 1px; background: #DADBD5; }
 .cover-title { position: relative; font-weight: 300; font-size: 19px; line-height: 1.15; color: var(--ink); }
+.cover-ph.is-upcoming { background: transparent; box-shadow: inset 0 0 0 1px var(--soft); background-image: repeating-linear-gradient(135deg, transparent 0 9px, rgba(142,146,152,.10) 9px 10px); }
 .cover-year { position: relative; margin-top: 4px; font-size: 12px; letter-spacing: 0.08em; color: var(--soft); }
 .release-title { font-weight: 400; font-size: 17px; line-height: 1.25; }
 .release-sub { font-size: 13px; color: var(--graphite); line-height: 1.35; }

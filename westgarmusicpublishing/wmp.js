@@ -68,7 +68,8 @@
     for (var i = 0; i < 5; i++) staff.appendChild(el("i"));
     c.appendChild(staff);
     c.appendChild(el("span", "cover-title", r.title));
-    c.appendChild(el("span", "cover-year", String(r.year)));
+    c.appendChild(el("span", "cover-year", r.upcoming ? t.comingSoon : String(r.year)));
+    if (r.upcoming) c.classList.add("is-upcoming");
     return c;
   }
 
@@ -83,7 +84,7 @@
 
   function releaseCard(r, artist, k) {
     var other = artistsOf(r).map(function (x) { return W.artists[x] && W.artists[x].spotify; }).filter(Boolean)[0];
-    var href = r.link || artist.spotify || other;
+    var href = r.link || (r.upcoming ? null : (artist.spotify || other));
     var li = el("li", "release");
     var a = el(href ? "a" : "div", "release-inner");
     if (href) { a.href = href; a.target = "_blank"; a.rel = "noopener"; }
@@ -99,7 +100,7 @@
     var withWho = partners(r, k);
     if (withWho) a.appendChild(el("span", "release-artist", t.releasesWith + " " + withWho));
     var count = r.tracks ? " \u00b7 " + r.tracks + " " + (r.tracks === 1 ? t.releasesSong : t.releasesSongs) : "";
-    a.appendChild(el("span", "release-meta", r.type + " \u00b7 " + r.year + count));
+    a.appendChild(el("span", "release-meta", r.type + " \u00b7 " + (r.upcoming ? t.comingSoon : r.year) + count));
     var who = artist.name + (withWho ? " " + t.releasesWith + " " + withWho : "");
     if (href) a.setAttribute("aria-label", r.title + ", " + who + ". " + t.releasesListen);
     li.appendChild(a);
@@ -120,7 +121,7 @@
       var staff = el("span", "cover-staff");
       for (var i = 0; i < 5; i++) staff.appendChild(el("i"));
       fig.appendChild(staff);
-      var initials = artist.name.replace(/'[^']*'/g, " ").split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0); }).join("").slice(0, 2);
+      var initials = artist.name.replace(/'[^']*'/g, " ").split(/\s+/).filter(function (w) { return w && !/^(the|los|las|el|la)$/i.test(w); }).map(function (w) { return w.charAt(0); }).join("").slice(0, 2);
       fig.appendChild(el("span", "artist-initials", initials));
     }
     return fig;
@@ -172,9 +173,17 @@
       var bio = t.artistBios && t.artistBios[k];
       if (bio) info.appendChild(el("p", "artist-bio", bio));
       var meta = el("p", "artist-meta");
-      var years = mine.map(function (r) { return r.year; });
-      var lo = Math.min.apply(null, years), hi = Math.max.apply(null, years);
-      meta.appendChild(document.createTextNode(mine.length + " " + (mine.length === 1 ? t.releasesOne : t.releasesMany) + " \u00b7 " + (lo === hi ? lo : lo + "\u2013" + hi)));
+      var out = mine.filter(function (r) { return !r.upcoming && r.year; });
+      var soon = mine.length - out.length;
+      var parts = [];
+      if (out.length) {
+        var years = out.map(function (r) { return r.year; });
+        var lo = Math.min.apply(null, years), hi = Math.max.apply(null, years);
+        parts.push(out.length + " " + (out.length === 1 ? t.releasesOne : t.releasesMany));
+        parts.push(lo === hi ? String(lo) : lo + "\u2013" + hi);
+      }
+      if (soon) parts.push(soon + " " + (soon === 1 ? t.upcomingOne : t.upcomingMany));
+      meta.appendChild(document.createTextNode(parts.join(" \u00b7 ")));
       if (artist.spotify) {
         var sp = el("a", "artist-link", t.artistSpotify); sp.href = artist.spotify; sp.target = "_blank"; sp.rel = "noopener";
         meta.appendChild(sp);
