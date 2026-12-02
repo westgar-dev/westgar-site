@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="12" fill="#D6402C"/>
-  <text x="32" y="36" text-anchor="middle" font-family="Arial Black, Helvetica, sans-serif" font-weight="900" font-size="26" fill="#FFF6EC">EM</text>
-  <rect x="10" y="44" width="44" height="10" fill="none" stroke="#FFF6EC" stroke-width="2"/>
-  <rect x="13" y="47" width="7" height="4" fill="#FFF6EC"/><rect x="21.5" y="47" width="7" height="4" fill="#FFF6EC"/><rect x="30" y="47" width="7" height="4" fill="#FFF6EC"/><rect x="38.5" y="47" width="7" height="4" fill="#FFF6EC"/>
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#D9E6FF"/><stop offset=".35" stop-color="#FFD6F0"/><stop offset=".65" stop-color="#FFF3C4"/><stop offset="1" stop-color="#C9F7E4"/></linearGradient></defs>
+  <circle cx="32" cy="32" r="30" fill="#E7D39A"/><circle cx="32" cy="32" r="30" fill="url(#g)" opacity=".6"/>
+  <circle cx="32" cy="32" r="7" fill="#fff" stroke="#999" stroke-width="1"/>
+  <text x="32" y="22" text-anchor="middle" font-family="Marker Felt, Comic Sans MS, cursive" font-size="15" fill="#1B1B1B" transform="rotate(-8 32 22)">EM</text>
 </svg>

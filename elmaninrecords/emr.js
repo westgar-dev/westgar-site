@@ -7,6 +7,7 @@
   var t;
   var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var played = false;
+  var SEGMENTS = 20;
 
   function el(tag, cls, text) {
     var n = document.createElement(tag);
@@ -24,31 +25,30 @@
     return langs.indexOf(nav) > -1 ? nav : E.defaultLang;
   }
 
-  // ---------- The download window ----------
-  var SEGMENTS = 20;
+  // ---------- Transfers (the download list) ----------
   function buildDownloads() {
-    var ul = document.getElementById("downloads");
-    if (!ul) return [];
-    ul.innerHTML = "";
+    var tb = document.getElementById("downloads");
+    if (!tb) return [];
+    tb.innerHTML = "";
     return t.dlFiles.map(function (f) {
-      var li = el("li", "dl-row" + (f.stalled ? " is-stalled" : ""));
-      li.appendChild(el("span", "dl-name", f.name));
-      li.appendChild(el("span", "dl-size", f.size));
+      var tr = el("tr", f.stalled ? "is-stalled" : "");
+      tr.appendChild(el("td", "dl-name", f.name));
+      tr.appendChild(el("td", "dl-size", f.size));
+      var tdp = el("td", "dl-prog");
       var bar = el("span", "dl-bar");
       bar.setAttribute("role", "progressbar");
       bar.setAttribute("aria-label", f.name);
       bar.setAttribute("aria-valuemin", "0"); bar.setAttribute("aria-valuemax", "100");
       for (var i = 0; i < SEGMENTS; i++) bar.appendChild(el("i"));
-      li.appendChild(bar);
-      var status = el("span", "dl-status", "");
+      tdp.appendChild(bar); tr.appendChild(tdp);
+      var tds = el("td", "dl-status");
+      var status = el("span", "dl-status-text", "");
       var pct = el("span", "dl-pct", "0%");
-      li.appendChild(status); li.appendChild(pct);
-      if (f.stalled) {
-        var a = el("a", "dl-send", t.dlSend); a.href = "#demos";
-        li.appendChild(a);
-      }
-      ul.appendChild(li);
-      return { li: li, bar: bar, status: status, pct: pct, file: f, end: f.stalled ? 98 : 100 };
+      tds.appendChild(status); tds.appendChild(pct);
+      if (f.stalled) { var a = el("a", "bevel dl-send", t.dlSend); a.href = "#share"; tds.appendChild(a); }
+      tr.appendChild(tds);
+      tb.appendChild(tr);
+      return { li: tr, bar: bar, status: status, pct: pct, file: f, end: f.stalled ? 98 : 100 };
     });
   }
 
@@ -60,34 +60,32 @@
     if (p >= row.end) {
       row.status.textContent = row.file.stalled ? t.dlStalled : t.dlDone;
       if (row.file.stalled) row.li.classList.add("is-waiting");
-    } else {
-      row.status.textContent = "";
-    }
+    } else row.status.textContent = "";
   }
 
+  // Each file downloads at its own uneven pace, the way peer-to-peer downloads did
   function playDownloads(rows) {
     if (reduceMotion || played) { rows.forEach(function (r) { setProgress(r, r.end); }); return; }
     played = true;
-    // Each file downloads at its own uneven pace, the way peer-to-peer downloads did
     rows.forEach(function (r, i) {
-      var p = 0, delay = 300 + i * 450;
+      var p = 0;
       setProgress(r, 0);
       setTimeout(function step() {
-        var burst = Math.random() < 0.25 ? 0 : 3 + Math.random() * (i === 2 ? 9 : 14);
+        var burst = Math.random() < 0.25 ? 0 : 3 + Math.random() * (r.file.stalled ? 9 : 14);
         p = Math.min(r.end, p + burst);
         setProgress(r, p);
         if (p < r.end) setTimeout(step, 70 + Math.random() * 140);
-      }, delay);
+      }, 300 + i * 450);
     });
   }
 
   // Hovering the window makes the stalled demo look for sources again, then give up
   var searchTimer = null;
   function wireSearch(rows) {
-    var win = document.querySelector(".win");
+    var win = document.querySelector(".transfers");
     var stalled = rows.filter(function (r) { return r.file.stalled; })[0];
     if (!win || !stalled) return;
-    win.addEventListener("pointerenter", function () {
+    win.onpointerenter = function () {
       if (reduceMotion || searchTimer || !stalled.li.classList.contains("is-waiting")) return;
       var n = 0;
       stalled.li.classList.remove("is-waiting");
@@ -99,7 +97,120 @@
           stalled.status.textContent = t.dlStalled; stalled.li.classList.add("is-waiting");
         }
       }, 220);
+    };
+  }
+
+  // ---------- Library: one burned CD-R per artist, plus a blank ----------
+  // The printed face of a blank CD-R: lines to write on, the CD-R mark, capacity and
+  // speed, and small text around the rim. Generic, no brand names.
+  var printN = 0;
+  function cdPrint() {
+    var id = "rim" + (++printN);
+    var wrap = document.createElement("span");
+    wrap.className = "cd-print";
+    wrap.setAttribute("aria-hidden", "true");
+    wrap.innerHTML =
+      '<svg viewBox="0 0 200 200">' +
+        '<defs><path id="' + id + '" d="M 17 112 A 84 84 0 0 0 183 112"/></defs>' +
+        '<g class="p-lines"><line x1="44" y1="30" x2="156" y2="30"/><line x1="36" y1="43" x2="164" y2="43"/><line x1="32" y1="56" x2="168" y2="56"/></g>' +
+        '<text class="p-tiny" x="44" y="27">TITLE</text>' +
+        '<text class="p-tiny" x="32" y="53">DATE</text>' +
+        '<text class="p-mark" x="16" y="104">CD-R</text>' +
+        '<text class="p-spec p-spec-b" x="184" y="97" text-anchor="end">700 MB</text>' +
+        '<text class="p-spec p-spec-b" x="184" y="106" text-anchor="end">80 MIN</text>' +
+        '<text class="p-spec" x="184" y="115" text-anchor="end">1-52X</text>' +
+        '<text class="p-rim"><textPath href="#' + id + '" startOffset="50%" text-anchor="middle">RECORDABLE \u00b7 WRITE ONCE \u00b7 700 MB \u00b7 80 MIN</textPath></text>' +
+        '<circle class="p-ring" cx="100" cy="100" r="31"/>' +
+      '</svg>';
+    return wrap;
+  }
+
+  function disc(tint, name, scrawl) {
+    var cd = el("div", "cd cd-" + (tint || "silver"));
+    cd.appendChild(cdPrint());
+    cd.appendChild(el("span", "disc-name", name));
+    if (scrawl) cd.appendChild(el("span", "disc-scrawl", scrawl));
+    return cd;
+  }
+  function renderLibrary() {
+    var ul = document.getElementById("discs");
+    if (!ul) return;
+    ul.innerHTML = "";
+    (E.roster || []).forEach(function (a) {
+      var li = el("li", "disc-item");
+      var wrap = el(a.link ? "a" : "div");
+      if (a.link) { wrap.href = a.link; wrap.target = "_blank"; wrap.rel = "noopener"; wrap.setAttribute("aria-label", a.name + ", " + t.listen); }
+      wrap.appendChild(disc(a.disc, a.name, a.scrawl));
+      wrap.appendChild(el("p", "disc-meta", a.link ? t.listen : t.comingSoon));
+      li.appendChild(wrap); ul.appendChild(li);
     });
+    var li = el("li", "disc-item");
+    var a = el("a"); a.href = "#share";
+    a.appendChild(disc("blank", t.blankName, ""));
+    a.appendChild(el("p", "disc-meta", t.blankNote));
+    li.appendChild(a); ul.appendChild(li);
+  }
+
+  // ---------- The label: cassette J-card, Side A and Side B ----------
+  function renderJcard() {
+    var box = document.getElementById("jcard");
+    if (!box) return;
+    box.innerHTML = "";
+    var half = Math.ceil(t.offers.length / 2);
+    [[t.sideA, t.offers.slice(0, half), "A"], [t.sideB, t.offers.slice(half), "B"]].forEach(function (side) {
+      var col = el("div", "side-col");
+      col.appendChild(el("p", "side", side[0]));
+      side[1].forEach(function (o, i) {
+        var h = el("h3", "track-name");
+        h.appendChild(el("b", null, side[2] + (i + 1)));
+        h.appendChild(document.createTextNode(o.name));
+        col.appendChild(h);
+        col.appendChild(el("p", "track-text", o.text));
+      });
+      box.appendChild(col);
+    });
+  }
+
+  // ---------- Chat: messages arrive one by one when the chat scrolls into view ----------
+  var chatPlayed = false;
+  function renderChat() {
+    var ol = document.getElementById("chat-log");
+    if (!ol) return;
+    ol.innerHTML = "";
+    var items = t.chat.map(function (m) {
+      var li = el("li");
+      li.appendChild(el("span", "nick nick-" + m.who, "<" + m.who + ">"));
+      li.appendChild(document.createTextNode(m.text));
+      return li;
+    });
+    if (reduceMotion || chatPlayed || !("IntersectionObserver" in window)) { items.forEach(function (li) { ol.appendChild(li); }); return; }
+    var io = new IntersectionObserver(function (en) {
+      if (!en[0].isIntersecting) return;
+      io.disconnect(); chatPlayed = true;
+      var i = 0;
+      (function next() {
+        if (i >= items.length) return;
+        var typing = el("li", "typing", "el_manin is typing...");
+        if (t.chat[i].who === "el_manin" && i > 0) { ol.appendChild(typing); }
+        setTimeout(function () {
+          if (typing.parentNode) typing.remove();
+          ol.appendChild(items[i]); i++;
+          setTimeout(next, 250);
+        }, t.chat[i].who === "el_manin" && i > 0 ? 900 : 300);
+      })();
+    }, { threshold: 0.5 });
+    io.observe(ol);
+  }
+
+  // ---------- Search box types its query once ----------
+  var typed = false;
+  function typeQuery() {
+    var q = document.getElementById("q");
+    if (!q) return;
+    if (reduceMotion || typed) { q.value = t.searchQuery; return; }
+    typed = true;
+    var i = 0;
+    (function step() { q.value = t.searchQuery.slice(0, ++i); if (i < t.searchQuery.length) setTimeout(step, 38 + Math.random() * 50); })();
   }
 
   function render(lang) {
@@ -124,67 +235,11 @@
     playDownloads(rows);
     wireSearch(rows);
 
-    var lanes = document.getElementById("lanes");
-    if (lanes) {
-      lanes.innerHTML = "";
-      t.lanes.forEach(function (l) {
-        var li = el("li", "lane");
-        li.appendChild(el("h3", "lane-name", l.name));
-        li.appendChild(el("p", null, l.text));
-        lanes.appendChild(li);
-      });
-    }
-
-    var offers = document.getElementById("offers");
-    if (offers) {
-      offers.innerHTML = "";
-      t.offers.forEach(function (o) {
-        var li = el("li", "offer");
-        li.appendChild(el("h3", null, o.name));
-        li.appendChild(el("p", null, o.text));
-        offers.appendChild(li);
-      });
-    }
-
-    renderRoster();
-
-    var sel = document.getElementById("genre-select");
-    if (sel) {
-      var cur = sel.value; sel.innerHTML = "";
-      var ph = el("option", null, t.fGenrePick); ph.value = ""; sel.appendChild(ph);
-      t.fGenreOptions.forEach(function (o) { var op = el("option", null, o); op.value = o; sel.appendChild(op); });
-      sel.value = cur;
-    }
+    renderLibrary();
+    renderJcard();
+    renderChat();
+    typeQuery();
     renderLangSwitch(lang);
-  }
-
-  function renderRoster() {
-    var ul = document.getElementById("roster-list"), intro = document.getElementById("roster-intro");
-    if (!ul) return;
-    ul.innerHTML = "";
-    var list = E.roster || [];
-    if (intro) intro.textContent = list.length ? "" : t.rosterEmpty;
-    list.forEach(function (a) {
-      var li = el("li");
-      var card = el(a.link ? "a" : "div", "artist-card");
-      if (a.link) { card.href = a.link; card.target = "_blank"; card.rel = "noopener"; }
-      if (a.image) { var img = el("img"); img.src = a.image; img.alt = ""; img.loading = "lazy"; card.appendChild(img); }
-      var meta = el("div", "artist-meta");
-      meta.appendChild(el("h3", null, a.name));
-      meta.appendChild(el("p", null, [a.genre, a.city].filter(Boolean).join(", ")));
-      card.appendChild(meta);
-      li.appendChild(card);
-      ul.appendChild(li);
-    });
-    // Open slots fill the row up to three
-    for (var i = list.length; i < Math.max(3, list.length); i++) {
-      var li = el("li", "slot-li");
-      var a = el("a", "slot-link"); a.href = "#demos";
-      var slot = el("div", "slot");
-      slot.appendChild(el("p", "slot-name", t.rosterSlot));
-      slot.appendChild(el("p", "slot-note", t.rosterSlotNote));
-      a.appendChild(slot); li.appendChild(a); ul.appendChild(li);
-    }
   }
 
   function renderLangSwitch(lang) {
@@ -243,7 +298,7 @@
         .filter(function (r) { return r[1] && r[1].trim(); })
         .map(function (r) { return t[r[0]] + ": " + r[1].trim(); }).join("\n");
       var body = rows + "\n" + t.fRights + " Yes\n";
-      var subject = t.mailSubject + ": " + f.artist.value.trim() + " (" + f.genre.value + ")";
+      var subject = t.mailSubject + ": " + f.artist.value.trim() + " (" + f.genre.value.trim() + ")";
       var href = "mailto:" + E.email + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
       var sent = form.querySelector(".sent");
       sent.textContent = "";
@@ -255,6 +310,9 @@
       window.location.href = href;
     });
   }
+
+  var bigCd = document.querySelector(".cd-big");
+  if (bigCd) bigCd.insertBefore(cdPrint(), bigCd.firstChild);
 
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();

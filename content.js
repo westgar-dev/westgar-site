@@ -43,7 +43,7 @@ window.SITE = {
     { id: "el-manin", name: "El Manin Records", color: "#D6402C",
       mark: { letters: "EM", style: "download" }, url: "/elmaninrecords/" },
     { id: "lycaste", name: "Lycaste Skinneri Studio", color: "#EEE6E8", edge: "#B5ABB0",
-      logo: "images/divisions/lycaste-mark.webp", plate: "#CFC7CB", url: null },
+      logo: "images/divisions/lycaste-mark.webp", plate: "#CFC7CB", url: "/lycasteskinneristudio/" },
     { id: "westgar-sound", name: "Westgar Sound Company", color: "#4D4E50",
       mark: { letters: "WSC", style: "volcano" }, url: "/westgarsoundcompany/" }
   ],

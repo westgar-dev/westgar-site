@@ -4,122 +4,149 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>El Manin Records</title>
-  <meta name="description" content="El Manin Records is an independent label from Los Angeles looking for badass pop and badass rock. Send us your demo.">
+  <meta name="description" content="El Manin Records is an independent label from Los Angeles for artists in any genre. Tailored services, custom deals and co-ownership. Send us your demo.">
   <meta property="og:title" content="El Manin Records">
-  <meta property="og:description" content="Badass pop. Badass rock. Send us your demo.">
+  <meta property="og:description" content="An independent label for artists in any genre. Send us your demo.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://westgar.net/elmaninrecords/">
-  <meta name="theme-color" content="#D6402C">
   <link rel="icon" href="/elmaninrecords/images/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/bricolage-grotesque-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="preload" href="/fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/permanent-marker-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/elmaninrecords/emr.css">
 </head>
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <header class="top">
-    <div class="wrap top-inner">
-      <a class="brand" href="/elmaninrecords/" aria-label="El Manin Records home">
-        <span class="brand-em">EM</span>
-        <span class="brand-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
-      </a>
-      <nav class="nav" aria-label="Main">
-        <a href="#sound" data-t="navSound">The sound</a>
-        <a href="#label" data-t="navLabel">The label</a>
-        <a href="#roster" data-t="navRoster">Roster</a>
-        <a href="#demos" class="nav-cta" data-t="navDemos">Send a demo</a>
+  <div class="desk">
+    <div class="app">
+      <!-- Title bar -->
+      <header class="titlebar">
+        <span class="app-icon" aria-hidden="true"></span>
+        <span class="app-title" data-t="appTitle">El Manin Records</span>
+        <span class="tb-buttons" aria-hidden="true"><i>_</i><i>□</i><i>×</i></span>
+      </header>
+
+      <!-- Toolbar: the app's tabs, each jumps to its panel -->
+      <nav class="toolbar" aria-label="Main">
+        <a href="#search" class="tool"><span class="ico ico-search" aria-hidden="true"></span><span data-t="tabSearch">Search</span></a>
+        <a href="#library" class="tool"><span class="ico ico-cd" aria-hidden="true"></span><span data-t="tabLibrary">Library</span></a>
+        <a href="#label" class="tool"><span class="ico ico-tape" aria-hidden="true"></span><span data-t="tabLabel">The label</span></a>
+        <a href="#share" class="tool tool-hot"><span class="ico ico-up" aria-hidden="true"></span><span data-t="tabShare">Send a demo</span></a>
+        <a href="#chat" class="tool"><span class="ico ico-chat" aria-hidden="true"></span><span data-t="tabChat">Chat</span></a>
         <div class="lang" id="lang" hidden></div>
       </nav>
+
+      <main id="main">
+        <!-- Search / hero -->
+        <section id="search" class="pane pane-hero" aria-labelledby="hero-title">
+          <form class="searchbar" role="search" onsubmit="return false">
+            <label for="q" class="sr-only" data-t="searchLabel">Search</label>
+            <input id="q" class="search-input" readonly tabindex="-1">
+            <span class="search-btn" aria-hidden="true" data-t="searchButton">Search</span>
+          </form>
+          <div class="hero">
+            <div class="hero-copy">
+              <h1 id="hero-title" class="hero-title" data-t="heroTitle">El Manin Records</h1>
+              <p class="hero-line" data-t="heroLine"></p>
+              <div class="hero-actions">
+                <a class="bevel bevel-go" href="#share" data-t="heroCta">Send your demo</a>
+                <a class="bevel" href="#chat" data-t="heroNoDemo">Don't have a demo?</a>
+              </div>
+            </div>
+            <div class="hero-disc" aria-hidden="true">
+              <div class="cd cd-gold cd-big">
+                <span class="cd-hand cd-hand-1" data-t="cdHero">El Manin Records</span>
+                <span class="cd-hand cd-hand-2" data-t="cdHeroSub">demos + stuff '26</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-bar"><span data-t="transfersTitle">Transfers</span></div>
+            <div class="table-wrap">
+              <table class="transfers">
+                <thead><tr><th scope="col" data-t="colFile">Filename</th><th scope="col" data-t="colSize">Size</th><th scope="col" data-t="colProgress">Progress</th><th scope="col" data-t="colStatus">Status</th></tr></thead>
+                <tbody id="downloads"></tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Library: roster as burned CDs -->
+        <section id="library" class="pane" aria-labelledby="library-title">
+          <div class="pane-head">
+            <h2 id="library-title" class="pane-title" data-t="libraryTitle">Library</h2>
+            <p class="pane-intro" data-t="libraryIntro"></p>
+          </div>
+          <ul class="discs" id="discs"></ul>
+        </section>
+
+        <!-- The label: a cassette J-card -->
+        <section id="label" class="pane" aria-labelledby="label-title">
+          <div class="pane-head">
+            <h2 id="label-title" class="pane-title" data-t="labelTitle">The label</h2>
+            <p class="pane-intro" data-t="labelIntro"></p>
+          </div>
+          <div class="label-layout">
+            <div class="jcard">
+              <div class="jcard-spine" data-t="jcardSpine">El Manin — the label</div>
+              <div class="jcard-body" id="jcard"></div>
+            </div>
+            <div class="note">
+              <h3 class="note-title" data-t="dealTitle">Custom deals</h3>
+              <p class="note-text" data-t="dealText"></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Share: the demo form as an upload dialog -->
+        <section id="share" class="pane" aria-labelledby="share-title">
+          <div class="pane-head">
+            <h2 id="share-title" class="pane-title" data-t="shareTitle">Send a demo</h2>
+            <p class="pane-intro" data-t="shareIntro"></p>
+          </div>
+          <form class="dialog" id="form-demo" novalidate>
+            <p class="form-error" role="alert" hidden></p>
+            <div class="grid">
+              <label class="field"><span data-t="fArtist"></span><input name="artist" required></label>
+              <label class="field"><span data-t="fName"></span><input name="name" autocomplete="name" required></label>
+              <label class="field"><span data-t="fEmail"></span><input name="email" type="email" autocomplete="email" required></label>
+              <label class="field"><span data-t="fCity" data-optional></span><input name="city" autocomplete="address-level2"></label>
+              <label class="field"><span data-t="fGenre"></span><input name="genre" required data-ph="fGenreHint"></label>
+              <label class="field"><span data-t="fSocials" data-optional></span><input name="socials" data-ph="fSocialsHint"></label>
+              <label class="field field-wide"><span data-t="fLink"></span><input name="link" type="url" inputmode="url" required data-ph="fLinkHint"></label>
+              <label class="field field-wide"><span data-t="fPitch" data-optional></span><input name="pitch" maxlength="160"></label>
+              <label class="check field-wide"><input type="checkbox" name="rights" required><span data-t="fRights"></span></label>
+            </div>
+            <div class="form-foot">
+              <button class="bevel bevel-go" type="submit" data-t="send">Write the demo email</button>
+              <p class="sent" hidden></p>
+            </div>
+          </form>
+        </section>
+
+        <!-- Chat: don't have a demo? -->
+        <section id="chat" class="pane" aria-labelledby="chat-title">
+          <div class="pane-head">
+            <h2 id="chat-title" class="pane-title" data-t="chatTitle">Chat</h2>
+          </div>
+          <div class="chat">
+            <div class="chat-bar" data-t="chatRoom">#el-manin</div>
+            <ol class="chat-log" id="chat-log"></ol>
+            <div class="chat-foot"><a class="bevel bevel-go" href="#share" data-t="noDemoCta">Send what you have</a></div>
+          </div>
+        </section>
+      </main>
+
+      <!-- Status bar -->
+      <footer class="statusbar">
+        <span class="status-dot" aria-hidden="true"></span>
+        <span data-t="appStatus">Connected</span>
+        <span class="status-sep" aria-hidden="true"></span>
+        <span class="status-div"><span data-t="footerDivision">El Manin Records is a division of</span> <a href="/" class="westgar-link"><img src="/images/westgar-wordmark.webp" alt="Westgar" width="73" height="18"></a></span>
+        <span class="status-right">© <span id="year">2026</span> El Manin Records. <span data-t="footerRights">All rights reserved.</span></span>
+      </footer>
     </div>
-  </header>
-
-  <main id="main">
-    <section class="hero" aria-labelledby="hero-title">
-      <div class="wrap hero-inner">
-        <div class="hero-copy">
-          <h1 id="hero-title" class="hero-title">
-            <span class="ht-line" data-t="heroTop">Badass pop.</span>
-            <span class="ht-line ht-alt" data-t="heroBottom">Badass rock.</span>
-          </h1>
-          <p class="hero-line" data-t="heroLine"></p>
-          <a class="btn btn-ink" href="#demos" data-t="heroCta">Send your demo</a>
-        </div>
-
-        <div class="win" role="group" aria-label="Downloads">
-          <div class="win-bar">
-            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-            <span class="win-title" data-t="winTitle">El Manin Downloads</span>
-          </div>
-          <ul class="dl" id="downloads"></ul>
-        </div>
-      </div>
-    </section>
-
-    <section id="sound" class="band band-ink" aria-labelledby="sound-title">
-      <div class="wrap">
-        <div class="head">
-          <h2 id="sound-title" class="title" data-t="soundTitle">The sound</h2>
-          <p class="intro" data-t="soundIntro"></p>
-        </div>
-        <ul class="lanes" id="lanes"></ul>
-      </div>
-    </section>
-
-    <section id="label" class="band band-yellow" aria-labelledby="label-title">
-      <div class="wrap">
-        <div class="head">
-          <h2 id="label-title" class="title" data-t="labelTitle">The label</h2>
-          <p class="intro" data-t="labelIntro"></p>
-        </div>
-        <ul class="offers" id="offers"></ul>
-      </div>
-    </section>
-
-    <section id="roster" class="band band-red" aria-labelledby="roster-title">
-      <div class="wrap">
-        <div class="head">
-          <h2 id="roster-title" class="title" data-t="rosterTitle">Roster</h2>
-          <p class="intro" id="roster-intro"></p>
-        </div>
-        <ul class="roster" id="roster-list"></ul>
-      </div>
-    </section>
-
-    <section id="demos" class="band band-ink" aria-labelledby="demos-title">
-      <div class="wrap demos">
-        <div class="head">
-          <h2 id="demos-title" class="title" data-t="demosTitle">Send a demo</h2>
-          <p class="intro" data-t="demosIntro"></p>
-        </div>
-        <form class="form" id="form-demo" novalidate>
-          <p class="form-error" role="alert" hidden></p>
-          <div class="grid">
-            <label class="field"><span data-t="fArtist"></span><input name="artist" required></label>
-            <label class="field"><span data-t="fName"></span><input name="name" autocomplete="name" required></label>
-            <label class="field"><span data-t="fEmail"></span><input name="email" type="email" autocomplete="email" required></label>
-            <label class="field"><span data-t="fCity" data-optional></span><input name="city" autocomplete="address-level2"></label>
-            <label class="field"><span data-t="fGenre"></span><select name="genre" id="genre-select" required></select></label>
-            <label class="field"><span data-t="fSocials" data-optional></span><input name="socials" data-ph="fSocialsHint"></label>
-            <label class="field field-wide"><span data-t="fLink"></span><input name="link" type="url" inputmode="url" required data-ph="fLinkHint"></label>
-            <label class="field field-wide"><span data-t="fPitch" data-optional></span><input name="pitch" maxlength="160"></label>
-            <label class="check field-wide"><input type="checkbox" name="rights" required><span data-t="fRights"></span></label>
-          </div>
-          <div class="form-foot">
-            <button class="btn btn-red" type="submit" data-t="send">Write the demo email</button>
-            <p class="sent" hidden></p>
-          </div>
-        </form>
-      </div>
-    </section>
-  </main>
-
-  <footer class="foot">
-    <div class="wrap foot-inner">
-      <p><span data-t="footerDivision">El Manin Records is a division of</span> <a href="/" class="westgar-link"><img src="/images/westgar-wordmark.svg" alt="Westgar" width="73" height="18"></a></p>
-      <p>© <span id="year">2026</span> El Manin Records. <span data-t="footerRights">All rights reserved.</span></p>
-    </div>
-  </footer>
+  </div>
 
   <script src="/elmaninrecords/content.js"></script>
   <script src="/elmaninrecords/emr.js"></script>
