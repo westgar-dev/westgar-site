@@ -95,7 +95,52 @@
     return li;
   }
 
-  // Releases grouped by recording artist, in the order of `artists` in content.js
+  // Which artist groups are unfolded (kept when the page re-renders, e.g. on a language switch)
+  var openGroups = {};
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  function artistPicture(artist) {
+    var fig = el("div", "artist-pic");
+    if (artist.image) {
+      var img = el("img"); img.src = artist.image; img.alt = ""; img.width = 240; img.height = 240; img.loading = "lazy";
+      fig.appendChild(img);
+    } else {
+      fig.classList.add("artist-pic-ph");
+      var staff = el("span", "cover-staff");
+      for (var i = 0; i < 5; i++) staff.appendChild(el("i"));
+      fig.appendChild(staff);
+      var initials = artist.name.replace(/'[^']*'/g, " ").split(/\s+/).filter(Boolean).map(function (w) { return w.charAt(0); }).join("").slice(0, 2);
+      fig.appendChild(el("span", "artist-initials", initials));
+    }
+    return fig;
+  }
+
+  function setFold(fold, ul, btn, open, n, animate) {
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.querySelector(".fold-label").textContent = open ? t.showFewer : t.showAll.replace("{n}", n);
+    if (open) ul.removeAttribute("inert"); else ul.setAttribute("inert", "");
+    if (!animate || reduceMotion) {
+      fold.classList.toggle("is-folded", !open);
+      fold.style.maxHeight = "";
+      return;
+    }
+    var from = fold.getBoundingClientRect().height;
+    fold.classList.toggle("is-folded", !open);
+    fold.style.maxHeight = "none";
+    var to = open ? fold.scrollHeight : parseFloat(getComputedStyle(fold).getPropertyValue("--peek")) || 160;
+    fold.style.maxHeight = from + "px";
+    fold.offsetHeight; // start the transition from the current height
+    fold.style.maxHeight = to + "px";
+    var done = function (e) {
+      if (e && e.propertyName !== "max-height") return;
+      fold.removeEventListener("transitionend", done);
+      fold.style.maxHeight = "";
+    };
+    fold.addEventListener("transitionend", done);
+  }
+
+  // Releases grouped by recording artist, in the order of `artists` in content.js.
+  // Each group shows the artist's picture and a peek of their releases; clicking unfolds the full grid.
   function renderReleases(box) {
     var list = W.releases || [];
     if (!list.length) return false;
@@ -109,24 +154,47 @@
       group.setAttribute("aria-labelledby", "artist-name-" + k);
 
       var head = el("header", "artist-head");
+      head.appendChild(artistPicture(artist));
+      var info = el("div", "artist-info");
       var h = el("h3", "artist-name", artist.name); h.id = "artist-name-" + k;
-      head.appendChild(h);
+      info.appendChild(h);
       var bio = t.artistBios && t.artistBios[k];
-      if (bio) head.appendChild(el("p", "artist-bio", bio));
+      if (bio) info.appendChild(el("p", "artist-bio", bio));
       var meta = el("p", "artist-meta");
       var years = mine.map(function (r) { return r.year; });
-      var span = Math.min.apply(null, years) === Math.max.apply(null, years) ? String(years[0]) : Math.min.apply(null, years) + "\u2013" + Math.max.apply(null, years);
-      meta.appendChild(document.createTextNode(mine.length + " " + (mine.length === 1 ? t.releasesOne : t.releasesMany) + " \u00b7 " + span));
+      var lo = Math.min.apply(null, years), hi = Math.max.apply(null, years);
+      meta.appendChild(document.createTextNode(mine.length + " " + (mine.length === 1 ? t.releasesOne : t.releasesMany) + " \u00b7 " + (lo === hi ? lo : lo + "\u2013" + hi)));
       if (artist.spotify) {
         var sp = el("a", "artist-link", t.artistSpotify); sp.href = artist.spotify; sp.target = "_blank"; sp.rel = "noopener";
         meta.appendChild(sp);
       }
-      head.appendChild(meta);
+      info.appendChild(meta);
+      head.appendChild(info);
+
+      var btn = el("button", "fold-toggle"); btn.type = "button";
+      btn.setAttribute("aria-controls", "fold-" + k);
+      btn.appendChild(el("span", "fold-label"));
+      btn.appendChild(el("span", "fold-chev"));
+      head.appendChild(btn);
       group.appendChild(head);
 
+      var fold = el("div", "fold"); fold.id = "fold-" + k;
       var ul = el("ul", "releases");
       mine.forEach(function (r) { ul.appendChild(releaseCard(r, artist)); });
-      group.appendChild(ul);
+      fold.appendChild(ul);
+      // While folded, clicking the peek opens the group (mouse/touch only; the button is the keyboard control)
+      var peek = el("button", "fold-peek"); peek.type = "button"; peek.tabIndex = -1; peek.setAttribute("aria-hidden", "true");
+      fold.appendChild(peek);
+      group.appendChild(fold);
+
+      var toggle = function () {
+        openGroups[k] = !openGroups[k];
+        setFold(fold, ul, btn, openGroups[k], mine.length, true);
+      };
+      btn.addEventListener("click", toggle);
+      peek.addEventListener("click", toggle);
+      setFold(fold, ul, btn, !!openGroups[k], mine.length, false);
+
       box.appendChild(group);
     });
     return true;

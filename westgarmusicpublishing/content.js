@@ -23,10 +23,12 @@ window.WMP = {
   // TODO: create this address (or an alias) in Google Workspace before launch
   email: "publishing@westgar.net",
 
-  // Recording artists whose releases are in the catalog
+  // Recording artists whose releases are in the catalog.
+  //   image - a square photo or artwork for the artist heading (put files in
+  //           westgarmusicpublishing/images/artists/), or null for the placeholder
   artists: {
-    chipi: { name: "Jose 'Chipi' Estrada", spotify: "https://open.spotify.com/artist/3pIvwghSucBVbwWmtRfe1v" },
-    sise:  { name: "Sis\u00e9", spotify: "https://open.spotify.com/artist/7k0R5NCQTlni4O8lNJohrF" }
+    chipi: { name: "Jose 'Chipi' Estrada", image: null, spotify: "https://open.spotify.com/artist/3pIvwghSucBVbwWmtRfe1v" },
+    sise:  { name: "Sis\u00e9", image: null, spotify: "https://open.spotify.com/artist/7k0R5NCQTlni4O8lNJohrF" }
   },
 
   // Releases, newest first. Shown as a grid in the Catalog section.
@@ -87,6 +89,8 @@ window.WMP = {
       releasesOne: "release",
       releasesMany: "releases",
       artistSpotify: "Spotify",
+      showAll: "Show all {n} releases",
+      showFewer: "Show fewer",
       // Optional one-line description under each artist's name (keys match `artists`)
       artistBios: {
         chipi: "",
