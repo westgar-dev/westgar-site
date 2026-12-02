@@ -114,17 +114,16 @@ a:hover { color: var(--graphite); }
 .empty h3 { margin: 0 0 8px; font-weight: 300; font-size: 24px; }
 .empty p { margin: 0; color: var(--graphite); max-width: 46ch; }
 
-/* Catalog: artist filter */
-.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
-.filter {
-  font: 400 14px/1 var(--sans); letter-spacing: 0.02em; color: var(--ink);
-  background: transparent; border: 1px solid var(--rule); border-radius: 999px; padding: 9px 14px; cursor: pointer;
+/* Catalog: one group per recording artist */
+.artist-group + .artist-group { margin-top: clamp(48px, 6vw, 72px); }
+.artist-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 24px;
+  padding-bottom: 16px; margin-bottom: 24px; border-bottom: 1px solid var(--ink);
 }
-.filter:hover { border-color: var(--ink); }
-.filter[aria-pressed="true"] { background: var(--ink); border-color: var(--ink); color: var(--paper); }
-.filter-n { color: var(--soft); margin-left: 2px; }
-.filter[aria-pressed="true"] .filter-n { color: #B9BBBF; }
-
+.artist-name { margin: 0; font-weight: 300; font-size: clamp(30px, 3.2vw, 42px); line-height: 1.1; letter-spacing: 0.005em; }
+.artist-bio { flex-basis: 100%; order: 3; margin: 0; color: var(--graphite); font-size: 15px; max-width: 52ch; }
+.artist-meta { margin: 0; display: flex; align-items: baseline; gap: 16px; color: var(--soft); font-size: 14px; letter-spacing: 0.04em; }
+.artist-link { color: var(--ink); }
 /* Catalog: releases grid */
 .releases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 32px 20px; }
 .release-inner { position: relative; display: flex; flex-direction: column; gap: 2px; color: var(--ink); text-decoration: none; }

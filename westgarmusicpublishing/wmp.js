@@ -72,56 +72,63 @@
     return c;
   }
 
-  var releaseFilter = "all";
+  function releaseCard(r, artist) {
+    var href = r.link || artist.spotify;
+    var li = el("li", "release");
+    var a = el(href ? "a" : "div", "release-inner");
+    if (href) { a.href = href; a.target = "_blank"; a.rel = "noopener"; }
+    if (r.cover) {
+      var img = el("img", "cover"); img.src = r.cover; img.alt = ""; img.loading = "lazy"; img.width = 400; img.height = 400;
+      a.appendChild(img);
+    } else a.appendChild(placeholderCover(r));
+    if (r.clearance && t.clearanceLabels && t.clearanceLabels[r.clearance]) {
+      a.appendChild(el("span", "clearance clearance-" + r.clearance, t.clearanceLabels[r.clearance]));
+    }
+    a.appendChild(el("span", "release-title", r.title));
+    if (r.subtitle) a.appendChild(el("span", "release-sub", r.subtitle));
+    if (r.with) a.appendChild(el("span", "release-artist", t.releasesWith + " " + r.with));
+    var count = r.tracks ? " \u00b7 " + r.tracks + " " + (r.tracks === 1 ? t.releasesSong : t.releasesSongs) : "";
+    a.appendChild(el("span", "release-meta", r.type + " \u00b7 " + r.year + count));
+    var who = artist.name + (r.with ? " " + t.releasesWith + " " + r.with : "");
+    if (href) a.setAttribute("aria-label", r.title + ", " + who + ". " + t.releasesListen);
+    li.appendChild(a);
+    return li;
+  }
 
+  // Releases grouped by recording artist, in the order of `artists` in content.js
   function renderReleases(box) {
     var list = W.releases || [];
     if (!list.length) return false;
-
-    // Artist filter, shown when the catalog has more than one recording artist
-    // Filter order follows the `artists` list in content.js
     var keys = Object.keys(W.artists || {}).filter(function (k) { return list.some(function (r) { return r.artist === k; }); });
-    if (keys.length > 1) {
-      var bar = el("div", "filters"); bar.setAttribute("role", "group"); bar.setAttribute("aria-label", t.filterLabel);
-      ["all"].concat(keys).forEach(function (k) {
-        var label = k === "all" ? t.filterAll : ((W.artists[k] && W.artists[k].name) || k);
-        var n = k === "all" ? list.length : list.filter(function (r) { return r.artist === k; }).length;
-        var b = el("button", "filter"); b.type = "button";
-        b.appendChild(document.createTextNode(label + " "));
-        b.appendChild(el("span", "filter-n", String(n)));
-        b.setAttribute("aria-pressed", releaseFilter === k ? "true" : "false");
-        b.addEventListener("click", function () { releaseFilter = k; renderCatalog(); });
-        bar.appendChild(b);
-      });
-      box.appendChild(bar);
-    }
 
-    var ul = el("ul", "releases");
-    list.filter(function (r) { return releaseFilter === "all" || r.artist === releaseFilter; }).forEach(function (r) {
-      var artist = (W.artists && W.artists[r.artist]) || { name: "" };
-      var href = r.link || artist.spotify;
-      var li = el("li", "release");
-      var a = el(href ? "a" : "div", "release-inner");
-      if (href) { a.href = href; a.target = "_blank"; a.rel = "noopener"; }
-      if (r.cover) {
-        var img = el("img", "cover"); img.src = r.cover; img.alt = ""; img.loading = "lazy"; img.width = 400; img.height = 400;
-        a.appendChild(img);
-      } else a.appendChild(placeholderCover(r));
-      if (r.clearance && t.clearanceLabels && t.clearanceLabels[r.clearance]) {
-        a.appendChild(el("span", "clearance clearance-" + r.clearance, t.clearanceLabels[r.clearance]));
+    keys.forEach(function (k) {
+      var artist = W.artists[k];
+      var mine = list.filter(function (r) { return r.artist === k; });
+      var group = el("section", "artist-group");
+      group.id = "artist-" + k;
+      group.setAttribute("aria-labelledby", "artist-name-" + k);
+
+      var head = el("header", "artist-head");
+      var h = el("h3", "artist-name", artist.name); h.id = "artist-name-" + k;
+      head.appendChild(h);
+      var bio = t.artistBios && t.artistBios[k];
+      if (bio) head.appendChild(el("p", "artist-bio", bio));
+      var meta = el("p", "artist-meta");
+      var years = mine.map(function (r) { return r.year; });
+      var span = Math.min.apply(null, years) === Math.max.apply(null, years) ? String(years[0]) : Math.min.apply(null, years) + "\u2013" + Math.max.apply(null, years);
+      meta.appendChild(document.createTextNode(mine.length + " " + (mine.length === 1 ? t.releasesOne : t.releasesMany) + " \u00b7 " + span));
+      if (artist.spotify) {
+        var sp = el("a", "artist-link", t.artistSpotify); sp.href = artist.spotify; sp.target = "_blank"; sp.rel = "noopener";
+        meta.appendChild(sp);
       }
-      var title = el("span", "release-title", r.title);
-      a.appendChild(title);
-      if (r.subtitle) a.appendChild(el("span", "release-sub", r.subtitle));
-      var who = artist.name + (r.with ? " " + t.releasesWith + " " + r.with : "");
-      a.appendChild(el("span", "release-artist", who));
-      var count = r.tracks ? " \u00b7 " + r.tracks + " " + (r.tracks === 1 ? t.releasesSong : t.releasesSongs) : "";
-      a.appendChild(el("span", "release-meta", r.type + " \u00b7 " + r.year + count));
-      if (href) a.setAttribute("aria-label", r.title + ", " + who + ". " + t.releasesListen);
-      li.appendChild(a);
-      ul.appendChild(li);
+      head.appendChild(meta);
+      group.appendChild(head);
+
+      var ul = el("ul", "releases");
+      mine.forEach(function (r) { ul.appendChild(releaseCard(r, artist)); });
+      group.appendChild(ul);
+      box.appendChild(group);
     });
-    box.appendChild(ul);
     return true;
   }
 

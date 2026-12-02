@@ -84,8 +84,14 @@ window.WMP = {
       catalogIntro:
         "Releases published by Westgar Music Publishing, from film and animation scores to singles.",
       releasesListen: "Listen on Spotify",
-      filterAll: "All",
-      filterLabel: "Show releases by",
+      releasesOne: "release",
+      releasesMany: "releases",
+      artistSpotify: "Spotify",
+      // Optional one-line description under each artist's name (keys match `artists`)
+      artistBios: {
+        chipi: "",
+        sise: ""
+      },
       releasesWith: "with",
       releasesSongs: "songs",
       releasesSong: "song",
