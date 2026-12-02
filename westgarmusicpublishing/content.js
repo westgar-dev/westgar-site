@@ -38,6 +38,9 @@ window.WMP = {
   //   link      - the release's own Spotify link; until it's set, the card links to the artist page
   //   clearance - "one-stop", "co-published" or null (shows no label)
   releases: [
+    { title: "Planets Volume 2", artist: "sise", type: "Single", year: 2025, tracks: 3, cover: null, link: null, clearance: null },
+    { title: "Planets Volume 1", artist: "sise", type: "EP", year: 2024, tracks: 5, cover: null, link: null, clearance: null },
+    { title: "Saturn's Rings", artist: "sise", type: "Single", year: 2024, tracks: 1, cover: null, link: null, clearance: null },
     { title: "Home", artist: "chipi", with: "ELATA", type: "Single", year: 2024, tracks: 1, cover: null, link: null, clearance: null },
     { title: "Esperanza", artist: "chipi", with: "Juan Abella", type: "Single", year: 2023, tracks: 1, cover: null, link: null, clearance: null },
     { title: "Nankurunaisa", artist: "chipi", type: "Single", year: 2023, tracks: 1, cover: null, link: null, clearance: null },
@@ -81,6 +84,8 @@ window.WMP = {
       catalogIntro:
         "Releases published by Westgar Music Publishing, from film and animation scores to singles.",
       releasesListen: "Listen on Spotify",
+      filterAll: "All",
+      filterLabel: "Show releases by",
       releasesWith: "with",
       releasesSongs: "songs",
       releasesSong: "song",

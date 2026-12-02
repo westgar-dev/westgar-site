@@ -72,11 +72,32 @@
     return c;
   }
 
+  var releaseFilter = "all";
+
   function renderReleases(box) {
     var list = W.releases || [];
     if (!list.length) return false;
+
+    // Artist filter, shown when the catalog has more than one recording artist
+    // Filter order follows the `artists` list in content.js
+    var keys = Object.keys(W.artists || {}).filter(function (k) { return list.some(function (r) { return r.artist === k; }); });
+    if (keys.length > 1) {
+      var bar = el("div", "filters"); bar.setAttribute("role", "group"); bar.setAttribute("aria-label", t.filterLabel);
+      ["all"].concat(keys).forEach(function (k) {
+        var label = k === "all" ? t.filterAll : ((W.artists[k] && W.artists[k].name) || k);
+        var n = k === "all" ? list.length : list.filter(function (r) { return r.artist === k; }).length;
+        var b = el("button", "filter"); b.type = "button";
+        b.appendChild(document.createTextNode(label + " "));
+        b.appendChild(el("span", "filter-n", String(n)));
+        b.setAttribute("aria-pressed", releaseFilter === k ? "true" : "false");
+        b.addEventListener("click", function () { releaseFilter = k; renderCatalog(); });
+        bar.appendChild(b);
+      });
+      box.appendChild(bar);
+    }
+
     var ul = el("ul", "releases");
-    list.forEach(function (r) {
+    list.filter(function (r) { return releaseFilter === "all" || r.artist === releaseFilter; }).forEach(function (r) {
       var artist = (W.artists && W.artists[r.artist]) || { name: "" };
       var href = r.link || artist.spotify;
       var li = el("li", "release");
