@@ -250,6 +250,9 @@ a:hover { color: var(--muted); }
 .em-win .em-bar i { background: #3F8F3A; }
 .em-win .em-bar i:nth-child(n+9) { background: #E4E1D3; }
 
+/* Sixth State Studios: placeholder ram */
+.mark-ram { width: 74%; height: auto; color: #5A5D62; transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+
 /* Westgar Sound Company: letters over a volcano */
 .mark-volcano { justify-content: flex-start; }
 .mark-volcano .mark-letters {
@@ -345,8 +348,8 @@ a.row-inner:focus-visible { outline-offset: -2px; }
   /* Westgar Sound Company: the waveform redraws like a scope trace */
   .row:is(:hover, :focus-within, .is-seen) .mtn-line { stroke-dasharray: 100; animation: trace 1400ms cubic-bezier(.4,0,.2,1) both; stroke: rgba(255,255,255,.6); }
   .row:is(:hover, :focus-within, .is-seen) .mtn-fill { fill: rgba(255,255,255,.14); }
-  /* Lycaste: the orchid turns toward you */
-  #div-lycaste:is(:hover, :focus-within, .is-seen) .row-plate img { transform: rotate(-8deg) scale(1.08); }
+  /* Sixth State: the ram lowers its head, ready to charge */
+  #div-sixth-state:is(:hover, :focus-within, .is-seen) .mark-ram { transform: rotate(-6deg) translateY(4%) scale(1.04); }
   /* Publishing: the monogram comes forward */
   #div-publishing:is(:hover, :focus-within, .is-seen) .row-plate img { transform: scale(1.06); filter: contrast(1.4); }
 }

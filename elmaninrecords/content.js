@@ -79,7 +79,7 @@ window.EMR = {
       sideB: "Side B",
       offers: [
         { name: "Production", text: "Hands-on, from a producer making records and scoring films since 2011." },
-        { name: "Recording", text: "Sessions at Lycaste Skinneri Studio, our sister studio." },
+        { name: "Recording", text: "Sessions at Sixth State Studios, our sister studio." },
         { name: "Release", text: "Every streaming service, with a plan for each release." },
         { name: "Publishing", text: "Through Westgar Music Publishing, including sync for film, TV and games." }
       ],

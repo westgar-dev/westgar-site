@@ -1,5 +1,5 @@
 /*
-  Lycaste Skinneri Studio: page content
+  Sixth State Studios: page content
   -------------------------------------
   Placeholder page. The studio is private (Westgar's own projects only), so
   there is no booking or contact form. All text lives here. Edit, save, push.
@@ -7,19 +7,21 @@
   `languages`.
 */
 
-window.LSS = {
+window.SSS = {
   defaultLang: "en",
   languages: ["en"],
 
   text: {
     en: {
       langName: "English",
-      pageTitle: "Lycaste Skinneri Studio",
+      pageTitle: "Sixth State Studios",
       metaDescription:
-        "Lycaste Skinneri Studio is Westgar's private studio in West Hollywood, where its records, scores and sound are made.",
+        "Sixth State Studios is Westgar's private studio in West Hollywood, where its records, scores and sound are made.",
 
       eyebrow: "A Westgar studio",
-      title: "Lycaste Skinneri Studio",
+      // The name: El Sexto Estado de Los Altos, the sixth state Quetzaltenango and its region
+      // declared when they tried to stand apart from Guatemala.
+      title: "Sixth State Studios",
       line: "The private room in West Hollywood where Westgar's records, scores and sound get made.",
       facts: ["West Hollywood, California", "Private studio", "Not open for bookings"],
 
@@ -29,7 +31,7 @@ window.LSS = {
       ],
       back: "Back to Westgar",
 
-      footerDivision: "Lycaste Skinneri Studio is a division of",
+      footerDivision: "Sixth State Studios is a division of",
       footerRights: "All rights reserved."
     }
   }

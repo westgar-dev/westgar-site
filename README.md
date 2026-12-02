@@ -1,6 +1,6 @@
 # westgar.net
 
-Static site for Westgar and its divisions (El Manin Records, Lycaste Skinneri Studio, Westgar Sound Company). Hosted on Cloudflare Workers, deployed from GitHub.
+Static site for Westgar and its divisions (El Manin Records, Sixth State Studios, Westgar Sound Company). Hosted on Cloudflare Workers, deployed from GitHub.
 
 ## Editing
 - All text lives in `content.js`. The English text inside `index.html` is only a fallback.

@@ -41,6 +41,8 @@
     return { fill: "M0 72 L" + top + " L100 72Z", line: "M" + top };
   }
 
+  var RAM_SVG = '<svg class="mark-ram" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M84 66 C 74 44, 46 36, 32 54 C 18 72, 26 102, 50 106 C 70 109, 78 88, 64 78 C 54 71, 44 82, 52 90"/><path d="M90 74 C 84 58, 62 50, 48 62 C 36 73, 40 94, 54 96"/><path d="M116 66 C 126 44, 154 36, 168 54 C 182 72, 174 102, 150 106 C 130 109, 122 88, 136 78 C 146 71, 156 82, 148 90"/><path d="M110 74 C 116 58, 138 50, 152 62 C 164 73, 160 94, 146 96"/><path d="M84 66 C 90 58, 110 58, 116 66 C 122 76, 122 92, 118 110 C 116 124, 114 140, 110 154 C 107 164, 93 164, 90 154 C 86 140, 84 124, 82 110 C 78 92, 78 76, 84 66 Z"/><path d="M80 96 C 70 100, 62 104, 58 112 C 68 114, 76 110, 82 104"/><path d="M120 96 C 130 100, 138 104, 142 112 C 132 114, 124 110, 118 104"/><circle cx="93" cy="104" r="1.6" fill="currentColor" stroke="none"/><circle cx="107" cy="104" r="1.6" fill="currentColor" stroke="none"/><path d="M96 142 l 2 3"/><path d="M104 142 l -2 3"/><path d="M94 70 q 6 -4 12 0"/><path d="M92 78 q 8 -4 16 0"/></svg>';
+
   // Light or dark text on top of a color
   function onColor(hex) {
     var h = (hex || "#000").replace("#", "");
@@ -148,6 +150,10 @@
             body.appendChild(b3);
             win.appendChild(body);
             plate.appendChild(win);
+          }
+          if (style === "ram") {
+            // Sixth State Studios placeholder: a ram, until the real logo exists
+            plate.insertAdjacentHTML("beforeend", RAM_SVG);
           }
           if (style === "download" || style === "volcano") {
             var letters = el("span", "mark-letters", d.mark.letters);

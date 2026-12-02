@@ -1,15 +1,14 @@
-/* Lycaste Skinneri Studio: white orchid, light grey, a lot of air. */
+/* Sixth State Studios: off-white, light grey, a lot of air. Ram mark is a placeholder. */
 @font-face { font-family: "Instrument Serif"; src: url("/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-display: swap; }
 @font-face { font-family: "Instrument Serif"; src: url("/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-style: italic; font-display: swap; }
 @font-face { font-family: "Bricolage Grotesque"; src: url("/fonts/bricolage-grotesque-latin-variable.woff2") format("woff2"); font-weight: 200 800; font-display: swap; }
 
 :root {
-  --bg: #FBFAF7;        /* orchid white */
+  --bg: #FBFAF7;
   --bg-2: #F1F0EC;
   --ink: #4A4D52;       /* soft charcoal */
   --muted: #8C8F94;     /* light grey */
   --line: #D9DAD6;
-  --blush: #EFE6EA;     /* the faint pink at the orchid's throat */
   --serif: "Instrument Serif", Georgia, serif;
   --sans: "Bricolage Grotesque", system-ui, sans-serif;
 }
@@ -31,9 +30,9 @@ a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
   text-align: center; padding: 72px 24px 48px; max-width: 720px; margin: 0 auto;
 }
 
-.orchid { width: 190px; height: auto; margin-bottom: 36px; filter: drop-shadow(0 1px 1px rgba(60,62,66,.18)) drop-shadow(0 10px 18px rgba(60,62,66,.14)); }
+.ram { width: 168px; height: auto; margin-bottom: 32px; color: var(--muted); }
 @media (prefers-reduced-motion: no-preference) {
-  .orchid { animation: breathe 9s ease-in-out infinite; }
+  .ram { animation: breathe 9s ease-in-out infinite; }
   .page > * { animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both; }
   .page > :nth-child(2) { animation-delay: .1s; }
   .page > :nth-child(3) { animation-delay: .18s; }
@@ -64,7 +63,7 @@ a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 
 @media (max-width: 640px) {
   .page { padding-top: 56px; }
-  .orchid { width: 150px; margin-bottom: 28px; }
+  .ram { width: 132px; margin-bottom: 24px; }
   .facts { flex-direction: column; padding: 12px 0; }
   .facts li + li { border-left: 0; }
   .back { margin-left: 0; flex-basis: 100%; }

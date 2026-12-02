@@ -36,14 +36,14 @@ window.SITE = {
   //   logo   - optional mark shown in the division's square plate (images/divisions/)
   //   plate  - optional plate background behind the logo (defaults to `color`)
   //   mark   - placeholder mark drawn in the plate when there is no logo yet:
-  //            { letters: "EM", style: "cdbar" } (also "cd", "window", "download") or { letters: "WSC", style: "volcano" }
+  //            { letters: "EM", style: "cdbar" } (also "cd", "window", "download"), { letters: "WSC", style: "volcano" } or { style: "ram" }
   divisions: [
     { id: "publishing", name: "Westgar Music Publishing", color: "#8E9298",
       logo: "images/divisions/publishing-mark.webp", plate: "#FBFBF8", url: "/westgarmusicpublishing/" },
     { id: "el-manin", name: "El Manin Records", color: "#5E7D5A",
       mark: { letters: "EM", style: "cdbar" }, url: "/elmaninrecords/" },
-    { id: "lycaste", name: "Lycaste Skinneri Studio", color: "#EEE6E8", edge: "#B5ABB0",
-      logo: "images/divisions/lycaste-mark.webp", plate: "#CFC7CB", url: "/lycasteskinneristudio/" },
+    { id: "sixth-state", name: "Sixth State Studios", color: "#E6E4DE", edge: "#B3B0A8",
+      mark: { style: "ram" }, plate: "#E9E7E1", url: "/sixthstatestudios/" },
     { id: "westgar-sound", name: "Westgar Sound Company", color: "#4D4E50",
       mark: { letters: "WSC", style: "volcano" }, url: "/westgarsoundcompany/" }
   ],
@@ -53,7 +53,7 @@ window.SITE = {
       langName: "English",
       pageTitle: "Westgar",
       metaDescription:
-        "Westgar is a Los Angeles company in music and sound, and the parent of Westgar Music Publishing, El Manin Records, Lycaste Skinneri Studio and Westgar Sound Company.",
+        "Westgar is a Los Angeles company in music and sound, and the parent of Westgar Music Publishing, El Manin Records, Sixth State Studios and Westgar Sound Company.",
 
       navDivisions: "Divisions",
       navAbout: "About",
@@ -72,7 +72,7 @@ window.SITE = {
       divisionText: {
         "publishing": "Music publishing: catalog, licensing and sync for film, television, games and advertising.",
         "el-manin": "Independent record label.",
-        "lycaste": "Recording and music production studio.",
+        "sixth-state": "Recording and music production studio.",
         "westgar-sound": "Sound for picture: editorial, design and mixing for film, series and games."
       },
 
@@ -86,7 +86,7 @@ window.SITE = {
       contactBody: "For business with Westgar or any of its divisions, write to",
 
       footerDivisions:
-        "Westgar Music Publishing, El Manin Records, Lycaste Skinneri Studio and Westgar Sound Company are divisions of Westgar.",
+        "Westgar Music Publishing, El Manin Records, Sixth State Studios and Westgar Sound Company are divisions of Westgar.",
       footerRights: "All rights reserved.",
 
       notFoundTitle: "This page doesn’t exist",

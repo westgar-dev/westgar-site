@@ -1,5 +1,5 @@
 (function () {
-  var C = window.LSS;
+  var C = window.SSS;
   var t = C.text[C.defaultLang];
 
   document.title = t.pageTitle;
