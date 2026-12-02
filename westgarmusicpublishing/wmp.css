@@ -120,7 +120,7 @@ a:hover { color: var(--graphite); }
   display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 12px 24px;
   padding-bottom: 20px; margin-bottom: 20px; border-bottom: 1px solid var(--ink);
 }
-.artist-pic { width: clamp(88px, 9vw, 120px); aspect-ratio: 1; border-radius: 2px; overflow: hidden; position: relative; }
+.artist-pic { width: clamp(88px, 9vw, 120px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; position: relative; }
 .artist-pic img { display: block; width: 100%; height: 100%; object-fit: cover; }
 .artist-pic-ph { background: #ECECE6; box-shadow: inset 0 0 0 1px var(--rule); display: grid; place-items: center; }
 .artist-pic-ph .cover-staff { top: 30%; height: 40%; }

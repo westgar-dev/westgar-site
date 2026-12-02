@@ -72,8 +72,18 @@
     return c;
   }
 
-  function releaseCard(r, artist) {
-    var href = r.link || artist.spotify;
+  function artistsOf(r) { return [].concat(r.artist); }
+
+  // Everyone credited on a release except the artist whose group it's shown in
+  function partners(r, k) {
+    var names = artistsOf(r).filter(function (x) { return x !== k; }).map(function (x) { return (W.artists[x] && W.artists[x].name) || x; });
+    if (r.with) names.push(r.with);
+    return names.join(", ");
+  }
+
+  function releaseCard(r, artist, k) {
+    var other = artistsOf(r).map(function (x) { return W.artists[x] && W.artists[x].spotify; }).filter(Boolean)[0];
+    var href = r.link || artist.spotify || other;
     var li = el("li", "release");
     var a = el(href ? "a" : "div", "release-inner");
     if (href) { a.href = href; a.target = "_blank"; a.rel = "noopener"; }
@@ -86,10 +96,11 @@
     }
     a.appendChild(el("span", "release-title", r.title));
     if (r.subtitle) a.appendChild(el("span", "release-sub", r.subtitle));
-    if (r.with) a.appendChild(el("span", "release-artist", t.releasesWith + " " + r.with));
+    var withWho = partners(r, k);
+    if (withWho) a.appendChild(el("span", "release-artist", t.releasesWith + " " + withWho));
     var count = r.tracks ? " \u00b7 " + r.tracks + " " + (r.tracks === 1 ? t.releasesSong : t.releasesSongs) : "";
     a.appendChild(el("span", "release-meta", r.type + " \u00b7 " + r.year + count));
-    var who = artist.name + (r.with ? " " + t.releasesWith + " " + r.with : "");
+    var who = artist.name + (withWho ? " " + t.releasesWith + " " + withWho : "");
     if (href) a.setAttribute("aria-label", r.title + ", " + who + ". " + t.releasesListen);
     li.appendChild(a);
     return li;
@@ -144,11 +155,11 @@
   function renderReleases(box) {
     var list = W.releases || [];
     if (!list.length) return false;
-    var keys = Object.keys(W.artists || {}).filter(function (k) { return list.some(function (r) { return r.artist === k; }); });
+    var keys = Object.keys(W.artists || {}).filter(function (k) { return list.some(function (r) { return artistsOf(r).indexOf(k) > -1; }); });
 
     keys.forEach(function (k) {
       var artist = W.artists[k];
-      var mine = list.filter(function (r) { return r.artist === k; });
+      var mine = list.filter(function (r) { return artistsOf(r).indexOf(k) > -1; });
       var group = el("section", "artist-group");
       group.id = "artist-" + k;
       group.setAttribute("aria-labelledby", "artist-name-" + k);
@@ -171,21 +182,24 @@
       info.appendChild(meta);
       head.appendChild(info);
 
+      // Short groups (one row or less) are shown in full, with no fold
+      var foldable = mine.length > (W.foldAfter || 3);
       var btn = el("button", "fold-toggle"); btn.type = "button";
       btn.setAttribute("aria-controls", "fold-" + k);
       btn.appendChild(el("span", "fold-label"));
       btn.appendChild(el("span", "fold-chev"));
-      head.appendChild(btn);
+      if (foldable) head.appendChild(btn);
       group.appendChild(head);
 
       var fold = el("div", "fold"); fold.id = "fold-" + k;
       var ul = el("ul", "releases");
-      mine.forEach(function (r) { ul.appendChild(releaseCard(r, artist)); });
+      mine.forEach(function (r) { ul.appendChild(releaseCard(r, artist, k)); });
       fold.appendChild(ul);
       // While folded, clicking the peek opens the group (mouse/touch only; the button is the keyboard control)
       var peek = el("button", "fold-peek"); peek.type = "button"; peek.tabIndex = -1; peek.setAttribute("aria-hidden", "true");
-      fold.appendChild(peek);
+      if (foldable) fold.appendChild(peek);
       group.appendChild(fold);
+      if (!foldable) { box.appendChild(group); return; }
 
       var toggle = function () {
         openGroups[k] = !openGroups[k];

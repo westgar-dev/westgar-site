@@ -28,11 +28,16 @@ window.WMP = {
   //           westgarmusicpublishing/images/artists/), or null for the placeholder
   artists: {
     chipi: { name: "Jose 'Chipi' Estrada", image: null, spotify: "https://open.spotify.com/artist/3pIvwghSucBVbwWmtRfe1v" },
-    sise:  { name: "Sis\u00e9", image: null, spotify: "https://open.spotify.com/artist/7k0R5NCQTlni4O8lNJohrF" }
+    sise:  { name: "Sis\u00e9", image: null, spotify: "https://open.spotify.com/artist/7k0R5NCQTlni4O8lNJohrF" },
+    elata: { name: "ELATA", image: "/westgarmusicpublishing/images/artists/elata.webp", spotify: null } // TODO: ELATA's Spotify link
   },
 
+  // Artists with more releases than this start folded (a peek of the first row + "Show all")
+  foldAfter: 3,
+
   // Releases, newest first. Shown as a grid in the Catalog section.
-  //   artist    - key from `artists` above
+  //   artist    - key from `artists` above, or a list of keys for a shared release
+  //               (it then appears under each of those artists)
   //   with      - other credited artists, if any
   //   type      - "Single", "EP" or "Album"
   //   tracks    - number of songs
@@ -43,7 +48,7 @@ window.WMP = {
     { title: "Planets Volume 2", artist: "sise", type: "Single", year: 2025, tracks: 3, cover: null, link: null, clearance: null },
     { title: "Planets Volume 1", artist: "sise", type: "EP", year: 2024, tracks: 5, cover: null, link: null, clearance: null },
     { title: "Saturn's Rings", artist: "sise", type: "Single", year: 2024, tracks: 1, cover: null, link: null, clearance: null },
-    { title: "Home", artist: "chipi", with: "ELATA", type: "Single", year: 2024, tracks: 1, cover: null, link: null, clearance: null },
+    { title: "Home", artist: ["chipi", "elata"], type: "Single", year: 2024, tracks: 1, cover: null, link: null, clearance: null },
     { title: "Esperanza", artist: "chipi", with: "Juan Abella", type: "Single", year: 2023, tracks: 1, cover: null, link: null, clearance: null },
     { title: "Nankurunaisa", artist: "chipi", type: "Single", year: 2023, tracks: 1, cover: null, link: null, clearance: null },
     { title: "De Tierra a Polvo", artist: "chipi", type: "Single", year: 2020, tracks: 1, cover: null, link: null, clearance: null },
@@ -94,7 +99,8 @@ window.WMP = {
       // Optional one-line description under each artist's name (keys match `artists`)
       artistBios: {
         chipi: "",
-        sise: ""
+        sise: "",
+        elata: ""
       },
       releasesWith: "with",
       releasesSongs: "songs",
