@@ -7,6 +7,10 @@
   src: url("fonts/gloock-latin-400-normal.woff2") format("woff2");
 }
 @font-face {
+  font-family: "Bebas Neue"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("fonts/bebas-neue-latin-400-normal.woff2") format("woff2");
+}
+@font-face {
   font-family: "Schibsted Grotesk"; font-weight: 400; font-style: normal; font-display: swap;
   src: url("fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2");
 }
@@ -197,11 +201,16 @@ a:hover { color: var(--muted); }
 @keyframes fillseg { to { background: #fff; } }
 
 /* Westgar Sound Company: letters over a volcano */
+.mark-volcano { justify-content: flex-start; }
 .mark-volcano .mark-letters {
   position: relative; z-index: 1;
-  font-size: calc(var(--s) * 0.3); letter-spacing: 0.01em;
+  font-family: "Bebas Neue", var(--sans); font-weight: 400;
+  font-size: calc(var(--s) * 0.5); line-height: 1; letter-spacing: 0.03em;
+  margin-top: calc(var(--s) * 0.1);
 }
-.mark-mountain { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; fill: rgba(255, 255, 255, 0.12); }
+.mark-mountain { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; }
+.mtn-fill { fill: rgba(255, 255, 255, 0.10); }
+.mtn-line { fill: none; stroke: rgba(255, 255, 255, 0.32); stroke-width: 0.9; vector-effect: non-scaling-stroke; }
 .row-name {
   font-family: var(--serif); font-size: clamp(28px, 3vw, 38px);
   line-height: 1.08; letter-spacing: -0.01em;
