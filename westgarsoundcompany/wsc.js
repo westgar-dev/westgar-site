@@ -23,25 +23,164 @@
     return langs.indexOf(nav) > -1 ? nav : W.defaultLang;
   }
 
-  // The horizon: a volcano rising out of a sine wave, drawn across the hero
-  function drawHorizon() {
-    var svg = document.getElementById("horizon");
-    if (!svg) return;
-    var PEAK = 760, pts = [];
+  // ---------- Hero style ----------
+  var HERO = document.documentElement.getAttribute("data-hero") || W.heroStyle || "original";
+  document.documentElement.setAttribute("data-hero", HERO);
+  var reduceMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hoverable = window.matchMedia && window.matchMedia("(hover: hover)").matches;
+  var PEAK = 760;          // where the volcano stands, in horizon units (0-1000)
+  var playX = null;        // scope style: playhead position in horizon units, or null
+
+  // The horizon: a volcano rising out of a sine wave. In the scope style the wave swells
+  // around the playhead, as if the audio under it were louder.
+  function horizonPath() {
+    var pts = [];
     for (var x = 0; x <= 1000; x += 2) {
       var d = Math.abs(x - PEAK);
       var y = 236 - 200 * Math.exp(-d / 58);
       var tt = Math.min(1, Math.max(0, (d - 70) / 60)), w = tt * tt * (3 - 2 * tt);
       var amp = 9 * Math.exp(-Math.max(0, d - 70) / 520);
+      if (playX !== null) amp *= 1 + 2.6 * Math.exp(-Math.pow((x - playX) / 46, 2));
       y -= amp * Math.sin(2 * Math.PI * (d - 70) / 38) * w;
       if (d < 12) y = 236 - 200 * Math.exp(-12 / 58) + 9 * Math.exp(-Math.pow(d / 7, 2));
       pts.push(x + " " + y.toFixed(1));
     }
-    var top = pts.join(" L");
-    svg.innerHTML =
-      '<line class="h-base" x1="0" y1="239.5" x2="1000" y2="239.5"/>' +
-      '<path class="h-fill" d="M0 240 L' + top + ' L1000 240Z"/>' +
-      '<path class="h-line" pathLength="100" d="M' + top + '"/>';
+    return pts.join(" L");
+  }
+  function drawHorizon() {
+    var svg = document.getElementById("horizon");
+    if (!svg) return;
+    var top = horizonPath();
+    if (!svg.firstChild) {
+      svg.innerHTML =
+        '<line class="h-base" x1="0" y1="239.5" x2="1000" y2="239.5"/>' +
+        '<path class="h-fill"/><path class="h-line" pathLength="100"/>';
+    }
+    svg.querySelector(".h-fill").setAttribute("d", "M0 240 L" + top + " L1000 240Z");
+    svg.querySelector(".h-line").setAttribute("d", "M" + top);
+  }
+
+  // Split the hero name into letter spans so each letter can carry its own font axes
+  var letters = [];
+  function splitName() {
+    var h1 = document.getElementById("hero-title");
+    if (!h1 || HERO === "original") return;
+    var lines = HERO === "fader" ? ["Westgar", "Sound Company"] : ["Westgar", "Sound Company"];
+    h1.setAttribute("aria-label", "Westgar Sound Company");
+    h1.innerHTML = "";
+    letters = [];
+    lines.forEach(function (line) {
+      var row = el("span", "name-line"); row.setAttribute("aria-hidden", "true");
+      line.split(" ").forEach(function (word, wi) {
+        if (wi) row.appendChild(document.createTextNode(" "));
+        var w = el("span", "name-word");
+        word.split("").forEach(function (ch) { var c = el("span", "ch", ch); w.appendChild(c); letters.push(c); });
+        row.appendChild(w);
+      });
+      h1.appendChild(row);
+    });
+  }
+
+  // Map a letter's horizontal position to the matching spot on the horizon (0-1000)
+  function letterX(c, heroRect) {
+    var r = c.getBoundingClientRect();
+    return ((r.left + r.width / 2 - heroRect.left) / heroRect.width) * 1000;
+  }
+
+  // Fader: letters swell (wider, heavier) around the pointer, like levels on a meter.
+  // At rest every letter sits at the same level.
+  var cur = 500, target = 500, gain = 0, gainTarget = 0, raf = 0;
+  function applyFader() {
+    var hero = document.querySelector(".hero"); if (!hero) return;
+    var hr = hero.getBoundingClientRect();
+    letters.forEach(function (c) {
+      var d = letterX(c, hr) - cur;
+      var k = gain * Math.exp(-Math.pow(d / 150, 2));
+      c.style.setProperty("--w", (100 + 50 * k).toFixed(1));
+      c.style.setProperty("--g", Math.round(360 + 500 * k));
+    });
+  }
+
+  // Scope: a playhead scrubs across the hero; letters near it lift in weight and the wave swells.
+  function applyScope() {
+    var hero = document.querySelector(".hero"); if (!hero) return;
+    var hr = hero.getBoundingClientRect();
+    letters.forEach(function (c) {
+      var k = playX === null ? 0 : Math.exp(-Math.pow((letterX(c, hr) - playX) / 90, 2));
+      c.style.setProperty("--g", Math.round(300 + 420 * k));
+      c.style.setProperty("--s", Math.round(100 - 100 * k));
+    });
+    var ph = document.getElementById("playhead");
+    if (ph) {
+      ph.classList.toggle("is-on", playX !== null);
+      if (playX !== null) {
+        ph.style.left = (playX / 10) + "%";
+        // Timecode for a 2-minute stretch across the hero, at 24 fps
+        var secs = (playX / 1000) * 120, ff = Math.floor((secs % 1) * 24);
+        var pad = function (n) { return (n < 10 ? "0" : "") + n; };
+        document.getElementById("timecode").textContent = "01:" + pad(Math.floor(secs / 60)) + ":" + pad(Math.floor(secs % 60)) + ":" + pad(ff);
+      }
+    }
+    drawHorizon();
+  }
+
+  function tick() {
+    raf = 0;
+    if (HERO === "fader") {
+      cur += (target - cur) * 0.16;
+      gain += (gainTarget - gain) * 0.12;
+      applyFader();
+      if (Math.abs(target - cur) > 0.5 || Math.abs(gainTarget - gain) > 0.005) raf = requestAnimationFrame(tick);
+    }
+  }
+  function wake() { if (!raf) raf = requestAnimationFrame(tick); }
+
+  function setupHero() {
+    splitName();
+    var hero = document.querySelector(".hero");
+    if (!hero) return;
+    if (HERO === "fader") {
+      applyFader();
+      if (reduceMotion) return;
+      var touched = false;
+      if (hoverable) {
+        hero.addEventListener("pointermove", function (e) {
+          touched = true;
+          var r = hero.getBoundingClientRect();
+          target = ((e.clientX - r.left) / r.width) * 1000; gainTarget = 1; wake();
+        });
+        hero.addEventListener("pointerleave", function () { gainTarget = 0; wake(); });
+      }
+      // One sweep on load: a swell runs through the name, then settles
+      cur = -150; target = 650; gain = 0; gainTarget = 1; wake();
+      setTimeout(function () { if (!touched) { gainTarget = 0; wake(); } }, 1500);
+      window.addEventListener("resize", applyFader);
+    }
+    if (HERO === "scope") {
+      applyScope();
+      if (reduceMotion) return;
+      var sweepTo = function (from, to, ms, done) {
+        var t0 = performance.now();
+        (function step(now) {
+          var p = Math.min(1, (now - t0) / ms), e = p < .5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
+          playX = from + (to - from) * e; applyScope();
+          if (p < 1) requestAnimationFrame(step); else if (done) done();
+        })(t0);
+      };
+      var scrubbing = false;
+      if (hoverable) {
+        hero.addEventListener("pointermove", function (e) {
+          scrubbing = true;
+          var r = hero.getBoundingClientRect();
+          playX = Math.max(0, Math.min(1000, ((e.clientX - r.left) / r.width) * 1000));
+          if (!raf) raf = requestAnimationFrame(function () { raf = 0; applyScope(); });
+        });
+        hero.addEventListener("pointerleave", function () { scrubbing = false; playX = null; applyScope(); });
+      }
+      // One pass of the playhead on load, then it parks out of the way
+      setTimeout(function () { if (!scrubbing) sweepTo(0, 1000, 2600, function () { if (!scrubbing) { playX = null; applyScope(); } }); }, 600);
+      window.addEventListener("resize", applyScope);
+    }
   }
 
   function render(lang) {
@@ -249,4 +388,5 @@
   if (y) y.textContent = new Date().getFullYear();
   drawHorizon();
   render(pickLang());
+  setupHero();
 })();

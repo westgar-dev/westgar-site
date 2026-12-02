@@ -12,6 +12,13 @@
   <meta name="theme-color" content="#232427">
   <link rel="icon" href="/westgarsoundcompany/images/favicon.svg" type="image/svg+xml">
   <link rel="preload" href="/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    /* Pick the hero style before first paint: ?hero=original|fader|scope, else the default set in content.js */
+    (function () {
+      var q = new URLSearchParams(location.search).get("hero");
+      document.documentElement.setAttribute("data-hero", /^(original|fader|scope)$/.test(q || "") ? q : "");
+    })();
+  </script>
   <link rel="stylesheet" href="/westgarsoundcompany/wsc.css">
 </head>
 <body>
@@ -32,7 +39,9 @@
 
   <main id="main">
     <section class="hero" aria-labelledby="hero-title">
+      <div class="moon" id="moon" aria-hidden="true"><i></i><i></i><i></i></div>
       <svg class="horizon" id="horizon" viewBox="0 0 1000 240" preserveAspectRatio="none" aria-hidden="true"></svg>
+      <div class="playhead" id="playhead" aria-hidden="true"><span class="tc" id="timecode">01:00:00:00</span></div>
       <div class="wrap hero-inner">
         <h1 id="hero-title" class="hero-name">Westgar<br>Sound Company</h1>
         <div class="hero-side">

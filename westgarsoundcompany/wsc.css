@@ -3,6 +3,9 @@
    becomes a sine wave, here drawn as a horizon across the hero like a scope trace. */
 
 @font-face { font-family: "Bebas Neue"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/bebas-neue-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family: "Anybody"; font-weight: 100 900; font-stretch: 50% 150%; font-style: normal; font-display: swap; src: url("/fonts/anybody-latin-variable.woff2") format("woff2-variations"), url("/fonts/anybody-latin-variable.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 100 900; font-style: normal; font-display: swap; src: url("/fonts/fraunces-latin-variable.woff2") format("woff2-variations"), url("/fonts/fraunces-latin-variable.woff2") format("woff2"); }
+@font-face { font-family: "Fraunces"; font-weight: 100 900; font-style: italic; font-display: swap; src: url("/fonts/fraunces-latin-variable-italic.woff2") format("woff2-variations"), url("/fonts/fraunces-latin-variable-italic.woff2") format("woff2"); }
 @font-face { font-family: "Schibsted Grotesk"; font-weight: 400; font-style: normal; font-display: swap; src: url("/fonts/schibsted-grotesk-latin-400-normal.woff2") format("woff2"); }
 @font-face { font-family: "Schibsted Grotesk"; font-weight: 500; font-style: normal; font-display: swap; src: url("/fonts/schibsted-grotesk-latin-500-normal.woff2") format("woff2"); }
 @font-face { font-family: "Schibsted Grotesk"; font-weight: 600; font-style: normal; font-display: swap; src: url("/fonts/schibsted-grotesk-latin-600-normal.woff2") format("woff2"); }
@@ -52,17 +55,85 @@ a:hover { color: var(--muted); }
 /* Hero: the name over the volcano-waveform horizon */
 .hero { position: relative; overflow: hidden; padding: clamp(64px, 10vw, 132px) 0 clamp(150px, 19vw, 260px); }
 .horizon { position: absolute; left: 0; right: 0; bottom: 0; width: 100%; height: clamp(170px, 24vw, 330px); }
-.horizon .h-fill { fill: rgba(237, 237, 232, 0.05); }
+.horizon .h-fill { fill: #2C2D30; }
 .horizon .h-line { fill: none; stroke: rgba(237, 237, 232, 0.55); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
 .horizon .h-base { stroke: var(--line); stroke-width: 1; vector-effect: non-scaling-stroke; }
 @media (prefers-reduced-motion: no-preference) {
   .horizon .h-line { stroke-dasharray: 100; animation: trace 2200ms cubic-bezier(.4,0,.2,1) 200ms both; }
   .horizon .h-fill { animation: rise 1600ms ease 900ms both; }
 }
+/* The moon: rising behind the volcano's right flank, faint enough to find rather than see */
+.moon {
+  position: absolute; z-index: 0; pointer-events: none;
+  width: clamp(72px, 8.5vw, 124px); aspect-ratio: 1; border-radius: 50%;
+  left: calc(79% - clamp(36px, 4.25vw, 62px)); bottom: calc(clamp(170px, 24vw, 330px) * 0.42);
+  background: radial-gradient(circle at 38% 36%, rgba(237,237,232,.13), rgba(237,237,232,.06) 62%, rgba(237,237,232,.04));
+  box-shadow: inset 0 0 0 1px rgba(237,237,232,.16);
+}
+.moon i { position: absolute; border-radius: 50%; background: rgba(237,237,232,.05); }
+.moon i:nth-child(1) { width: 22%; height: 22%; left: 24%; top: 30%; }
+.moon i:nth-child(2) { width: 14%; height: 14%; left: 58%; top: 22%; }
+.moon i:nth-child(3) { width: 18%; height: 18%; left: 52%; top: 58%; }
+@media (prefers-reduced-motion: no-preference) {
+  .moon { animation: moonrise 2600ms cubic-bezier(.2,.7,.2,1) 700ms both; }
+}
+@keyframes moonrise { from { opacity: 0; transform: translateY(18%); } to { opacity: 1; transform: none; } }
+.horizon { z-index: 1; }
+
+/* Playhead (scope style only) */
+.playhead { position: absolute; top: 0; bottom: 0; left: 0; width: 1px; z-index: 1; pointer-events: none; background: rgba(237,237,232,.32); opacity: 0; transition: opacity 200ms ease; }
+.playhead.is-on { opacity: 1; }
+.playhead .tc { position: absolute; top: 14px; left: 8px; font-size: 12px; letter-spacing: .04em; font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+html:not([data-hero="scope"]) .playhead { display: none; }
+
+/* Both new styles: the name gets the full width, the line and buttons sit underneath */
+html[data-hero="fader"] .hero-inner, html[data-hero="scope"] .hero-inner { grid-template-columns: 1fr; gap: 28px; }
+html[data-hero="fader"] .hero-side, html[data-hero="scope"] .hero-side {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 40px; padding-bottom: 0;
+}
+html[data-hero="fader"] .hero-actions, html[data-hero="scope"] .hero-actions { margin-top: 0; }
+
+/* ---------- Hero style: fader (Anybody, letters swell like a level meter) ---------- */
+html[data-hero="fader"] .name-line { display: block; white-space: nowrap; }
+html[data-hero="fader"] .hero-name {
+  font-family: "Anybody", var(--sans); text-transform: uppercase; letter-spacing: -0.01em;
+  font-size: clamp(38px, 6.4vw, 96px); line-height: 0.98;
+}
+html[data-hero="fader"] .hero-name .ch { font-variation-settings: "wdth" var(--w, 100), "wght" var(--g, 500); }
+html[data-hero="fader"] .brand,
+html[data-hero="fader"] .block-title,
+html[data-hero="fader"] .service h3,
+html[data-hero="fader"] .feat-title {
+  font-family: "Anybody", var(--sans); font-variation-settings: "wdth" 128, "wght" 760; letter-spacing: -0.01em;
+}
+html[data-hero="fader"] .brand { font-size: 24px; padding-top: 0; }
+html[data-hero="fader"] .block-title { font-size: clamp(34px, 4.4vw, 58px); line-height: 1; }
+html[data-hero="fader"] .service h3 { font-size: 18px; line-height: 1.15; }
+html[data-hero="fader"] .feat-title { font-size: 20px; line-height: 1.15; }
+
+/* ---------- Hero style: scope (Fraunces, a playhead scrubs the title and the wave) ---------- */
+html[data-hero="scope"] .name-line { display: block; white-space: nowrap; }
+html[data-hero="scope"] .hero-name {
+  font-family: "Fraunces", Georgia, serif; text-transform: none; letter-spacing: -0.025em;
+  font-size: clamp(54px, 8.6vw, 128px); line-height: 0.96;
+}
+html[data-hero="scope"] .hero-name .ch { font-variation-settings: "opsz" 144, "wght" var(--g, 300), "SOFT" var(--s, 100), "WONK" 0; transition: font-variation-settings 160ms linear; }
+html[data-hero="scope"] .brand,
+html[data-hero="scope"] .block-title,
+html[data-hero="scope"] .service h3,
+html[data-hero="scope"] .feat-title {
+  font-family: "Fraunces", Georgia, serif; text-transform: none; letter-spacing: -0.015em;
+  font-variation-settings: "opsz" 144, "wght" 340, "SOFT" 100, "WONK" 0;
+}
+html[data-hero="scope"] .brand { font-style: italic; font-size: 26px; padding-top: 0; }
+html[data-hero="scope"] .block-title { font-size: clamp(42px, 5.2vw, 68px); line-height: 1; }
+html[data-hero="scope"] .service h3 { font-size: 23px; line-height: 1.15; }
+html[data-hero="scope"] .feat-title { font-size: 26px; line-height: 1.1; }
+
 @keyframes trace { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
 @keyframes rise { from { opacity: 0; } to { opacity: 1; } }
 
-.hero-inner { position: relative; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px 56px; align-items: end; }
+.hero-inner { position: relative; z-index: 2; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 32px 56px; align-items: end; }
 .hero-name {
   margin: 0; font-family: var(--display); font-weight: 400; text-transform: uppercase;
   font-size: clamp(64px, 10.5vw, 150px); line-height: 0.88; letter-spacing: 0.01em;
@@ -178,6 +249,7 @@ a:hover { color: var(--muted); }
   .service + .service { border-top: 1px solid var(--line); margin-top: 0; }
   .featured { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 62%; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 16px; margin: 0 -16px; padding: 0 16px 8px; scrollbar-width: none; }
   .horizon { width: 190%; left: -70%; right: auto; height: 150px; }
+  .moon { width: 58px; left: calc(74% + 2px); bottom: 62px; }
   .hero { padding-bottom: 150px; }
   .featured li { scroll-snap-align: start; }
   .credits th:nth-child(3), .credits td:nth-child(3) { display: none; }
