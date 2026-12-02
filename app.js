@@ -119,11 +119,41 @@
           var img = el("img"); img.src = d.logo; img.alt = ""; img.loading = "lazy";
           plate.appendChild(img);
         } else if (d.mark) {
-          plate.classList.add("has-mark", "mark-" + d.mark.style);
+          var style = d.mark.style;
+          // Preview other El Manin marks with ?em=cd|window|cdbar
+          var emq = new URLSearchParams(location.search).get("em");
+          if (d.id === "el-manin" && /^(cd|window|cdbar|download)$/.test(emq || "")) style = emq;
+          plate.classList.add("has-mark", "mark-" + style);
           plate.setAttribute("aria-hidden", "true");
-          var letters = el("span", "mark-letters", d.mark.letters);
-          plate.appendChild(letters);
-          if (d.mark.style === "download") {
+          if (style === "cd" || style === "cdbar") {
+            // A burned CD-R on the green desk, the label written in marker
+            var cd = el("span", "em-cd");
+            cd.appendChild(el("span", "em-cd-lines"));
+            cd.appendChild(el("span", "em-hand", d.mark.letters));
+            plate.appendChild(cd);
+            if (style === "cdbar") {
+              var b2 = el("span", "mark-bar em-bar");
+              for (var j = 0; j < 10; j++) b2.appendChild(el("i"));
+              plate.appendChild(b2);
+            }
+          } else if (style === "window") {
+            // A tiny app window: green title bar, marker EM, the stalled download
+            var win = el("span", "em-win");
+            var tb = el("span", "em-tb"); tb.appendChild(el("span", "em-tb-dot")); tb.appendChild(el("span", "em-tb-x"));
+            win.appendChild(tb);
+            var body = el("span", "em-body");
+            body.appendChild(el("span", "em-hand", d.mark.letters));
+            var b3 = el("span", "mark-bar em-bar");
+            for (var k = 0; k < 10; k++) b3.appendChild(el("i"));
+            body.appendChild(b3);
+            win.appendChild(body);
+            plate.appendChild(win);
+          }
+          if (style === "download" || style === "volcano") {
+            var letters = el("span", "mark-letters", d.mark.letters);
+            plate.appendChild(letters);
+          }
+          if (style === "download") {
             var bar = el("span", "mark-bar");
             for (var i = 0; i < 10; i++) bar.appendChild(el("i"));
             plate.appendChild(bar);
