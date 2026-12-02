@@ -22,7 +22,7 @@ window.SSS = {
       // The name: El Sexto Estado de Los Altos, the sixth state Quetzaltenango and its region
       // declared when they tried to stand apart from Guatemala.
       title: "Sixth State Studios",
-      line: "The private room in West Hollywood where Westgar's records, scores and sound get made.",
+      line: "An independent land to record, write, mix and create.",
       facts: ["West Hollywood, California", "Private studio", "Not open for bookings"],
 
       madeHere: "Made here",
