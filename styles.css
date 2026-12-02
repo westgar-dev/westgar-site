@@ -251,8 +251,8 @@ a.row-inner:focus-visible { outline-offset: -2px; }
 
 /* Carousel: equal cards in a horizontal track you can scroll, drag or step through */
 .directory[data-layout="carousel"] .rows {
-  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(270px, 31vw, 380px);
-  gap: 24px; border: 0; padding: 12px calc(50vw - 50%) 8px 0;
+  display: grid; grid-auto-flow: column; grid-auto-columns: max(200px, calc((100% - 60px) / 4));
+  gap: 20px; border: 0; padding: 12px calc(50vw - 50%) 8px 0;
   margin-right: calc(50% - 50vw);
   overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
   scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab;
@@ -260,14 +260,15 @@ a.row-inner:focus-visible { outline-offset: -2px; }
 .directory[data-layout="carousel"] .rows::-webkit-scrollbar { display: none; }
 .directory[data-layout="carousel"] .rows.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
 .directory[data-layout="carousel"] .row { border: 0; scroll-snap-align: start; }
-.directory[data-layout="carousel"] .row-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 0; }
+.directory[data-layout="carousel"] .row-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; padding: 0; }
 .directory[data-layout="carousel"] .row-plate {
   width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; margin-bottom: 10px;
   transition: transform 220ms ease;
 }
 .directory[data-layout="carousel"] .row-plate img { pointer-events: none; }
-.directory[data-layout="carousel"] .row-name { font-size: clamp(24px, 2.3vw, 32px); }
-.directory[data-layout="carousel"] .row-desc { font-size: 15px; }
+.directory[data-layout="carousel"] .row-name { font-size: clamp(21px, 1.8vw, 25px); line-height: 1.12; }
+.directory[data-layout="carousel"] .row-desc { font-size: 14px; line-height: 1.5; }
+.directory[data-layout="carousel"] .row-status { font-size: 12px; padding: 4px 10px; }
 .directory[data-layout="carousel"] .row-status { justify-self: auto; margin-top: 6px; }
 .directory[data-layout="carousel"] .row:hover .row-inner { background: none; }
 .directory[data-layout="carousel"] .row:hover .row-plate { transform: translateY(-6px); }
@@ -413,7 +414,7 @@ a.row-inner:focus-visible { outline-offset: -2px; }
   .directory[data-layout="slider"] .row-status { grid-column: 1; grid-row: auto; }
 }
 @media (max-width: 640px) {
-  .directory[data-layout="carousel"] .rows { grid-auto-columns: 74%; margin: 0 -16px; padding: 12px 16px 8px; scroll-padding-left: 16px; }
+  .directory[data-layout="carousel"] .rows { grid-auto-columns: 58%; gap: 16px; margin: 0 -16px; padding: 12px 16px 8px; scroll-padding-left: 16px; }
   .carousel-nav .slider-arrows { display: none; }
   .directory[data-layout="columns"] .rows {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%;

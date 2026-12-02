@@ -21,9 +21,9 @@ window.SITE = {
   defaultLang: "en",
   languages: ["en"],
 
-  // How the divisions are shown: "canvas" (current), "carousel", "columns", "list" or "slider".
+  // How the divisions are shown: "carousel" (current), "canvas", "columns", "list" or "slider".
   // To preview another one without changing this, add ?layout=carousel (etc.) to the address.
-  layout: "canvas",
+  layout: "carousel",
 
   // Shared across languages
   email: "info@westgar.net", // TODO: confirm the address you want public
