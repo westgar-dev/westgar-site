@@ -26,7 +26,7 @@ window.WSC = {
 
   // Hero and title style: "original" (tall condensed), "fader" (letters swell like a level meter)
   // or "scope" (soft serif with a scrubbing playhead). Preview any with ?hero=fader etc.
-  heroStyle: "original",
+  heroStyle: "scope",
 
   featured: [
     { title: "Driver Ed", year: 2026, format: "Feature", role: "Supervising Sound Editor, Re-Recording Mixer, Dialogue Editor",

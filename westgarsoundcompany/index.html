@@ -11,14 +11,16 @@
   <meta property="og:url" content="https://westgar.net/westgarsoundcompany/">
   <meta name="theme-color" content="#232427">
   <link rel="icon" href="/westgarsoundcompany/images/favicon.svg" type="image/svg+xml">
-  <link rel="preload" href="/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <script src="/westgarsoundcompany/content.js"></script>
   <script>
     /* Pick the hero style before first paint: ?hero=original|fader|scope, else the default set in content.js */
     (function () {
       var q = new URLSearchParams(location.search).get("hero");
-      document.documentElement.setAttribute("data-hero", /^(original|fader|scope)$/.test(q || "") ? q : "");
+      var d = (window.WSC && window.WSC.heroStyle) || "original";
+      document.documentElement.setAttribute("data-hero", /^(original|fader|scope)$/.test(q || "") ? q : d);
     })();
   </script>
+  <link rel="preload" href="/fonts/fraunces-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/westgarsoundcompany/wsc.css">
 </head>
 <body>
@@ -124,7 +126,6 @@
     </div>
   </footer>
 
-  <script src="/westgarsoundcompany/content.js"></script>
   <script src="/westgarsoundcompany/wsc.js"></script>
 </body>
 </html>
