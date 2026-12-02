@@ -350,7 +350,7 @@ a.row-inner:focus-visible { outline-offset: -2px; }
   .row:is(:hover, :focus-within, .is-seen) .mtn-line { stroke-dasharray: 100; animation: trace 1400ms cubic-bezier(.4,0,.2,1) both; stroke: rgba(255,255,255,.6); }
   .row:is(:hover, :focus-within, .is-seen) .mtn-fill { fill: rgba(255,255,255,.14); }
   /* Sixth State: the ram lowers its head, ready to charge */
-  #div-sixth-state:is(:hover, :focus-within, .is-seen) .mark-ram { transform: rotate(8deg) translateX(3%); }
+  #div-sixth-state:is(:hover, :focus-within, .is-seen) .mark-ram { transform: rotate(-8deg) translateX(-3%); }
   /* Publishing: the monogram comes forward */
   #div-publishing:is(:hover, :focus-within, .is-seen) .row-plate img { transform: scale(1.06); filter: contrast(1.4); }
 }
