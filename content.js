@@ -45,7 +45,7 @@ window.SITE = {
     { id: "sixth-state", name: "Sixth State Studios", color: "#56708C", detail: "#A0544D",
       mark: { style: "ram" }, plate: "#F4F1EA", url: "/sixthstatestudios/" },
     { id: "westgar-sound", name: "Westgar Sound Company", color: "#4D4E50",
-      mark: { letters: "WSC", style: "volcano" }, url: "/westgarsoundcompany/" }
+      mark: { letters: "WSC", style: "volcano" }, url: "https://westgarsoundcompany.com" }
   ],
 
   text: {
