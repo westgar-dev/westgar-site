@@ -249,6 +249,53 @@ a.row-inner:focus-visible { outline-offset: -2px; }
 .directory[data-layout="columns"] .row:hover .row-inner { background: none; }
 .directory[data-layout="columns"] .row:hover .row-plate { transform: translateY(-6px); }
 
+/* Carousel: equal cards in a horizontal track you can scroll, drag or step through */
+.directory[data-layout="carousel"] .rows {
+  display: grid; grid-auto-flow: column; grid-auto-columns: clamp(270px, 31vw, 380px);
+  gap: 24px; border: 0; padding: 12px calc(50vw - 50%) 8px 0;
+  margin-right: calc(50% - 50vw);
+  overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth;
+  scrollbar-width: none; overscroll-behavior-x: contain; cursor: grab;
+}
+.directory[data-layout="carousel"] .rows::-webkit-scrollbar { display: none; }
+.directory[data-layout="carousel"] .rows.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+.directory[data-layout="carousel"] .row { border: 0; scroll-snap-align: start; }
+.directory[data-layout="carousel"] .row-inner { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: 0; }
+.directory[data-layout="carousel"] .row-plate {
+  width: 100%; height: auto; aspect-ratio: 1; border-radius: 6px; margin-bottom: 10px;
+  transition: transform 220ms ease;
+}
+.directory[data-layout="carousel"] .row-plate img { pointer-events: none; }
+.directory[data-layout="carousel"] .row-name { font-size: clamp(24px, 2.3vw, 32px); }
+.directory[data-layout="carousel"] .row-desc { font-size: 15px; }
+.directory[data-layout="carousel"] .row-status { justify-self: auto; margin-top: 6px; }
+.directory[data-layout="carousel"] .row:hover .row-inner { background: none; }
+.directory[data-layout="carousel"] .row:hover .row-plate { transform: translateY(-6px); }
+.carousel-nav { display: flex; align-items: center; gap: 24px; margin-top: 24px; }
+.carousel-nav[hidden] { display: none; }
+.carousel-progress { position: relative; flex: 1; height: 2px; background: var(--rule); border-radius: 2px; }
+.carousel-thumb { position: absolute; top: -1px; height: 4px; border-radius: 2px; background: var(--ink); transition: left 120ms linear; }
+.slider-arrow:disabled { opacity: .35; cursor: default; }
+.slider-arrow:disabled:hover { border-color: var(--rule); }
+
+/* Mark moments: hover on desktop, scroll into view on touch screens */
+.row-plate img { transition: transform 700ms cubic-bezier(.2,.7,.2,1), filter 400ms ease; }
+.mark-bar i:nth-child(9), .mark-bar i:nth-child(10) { transition: background 0s; }
+.mtn-fill { transition: fill 500ms ease; }
+@media (prefers-reduced-motion: no-preference) {
+  /* El Manin: the stalled download finally finishes */
+  .row:is(:hover, :focus-within, .is-seen) .mark-bar i:nth-child(9) { background: #fff; transition-delay: 450ms; }
+  .row:is(:hover, :focus-within, .is-seen) .mark-bar i:nth-child(10) { background: #fff; transition-delay: 1300ms; }
+  /* Westgar Sound Company: the waveform redraws like a scope trace */
+  .row:is(:hover, :focus-within, .is-seen) .mtn-line { stroke-dasharray: 100; animation: trace 1400ms cubic-bezier(.4,0,.2,1) both; stroke: rgba(255,255,255,.6); }
+  .row:is(:hover, :focus-within, .is-seen) .mtn-fill { fill: rgba(255,255,255,.14); }
+  /* Lycaste: the orchid turns toward you */
+  #div-lycaste:is(:hover, :focus-within, .is-seen) .row-plate img { transform: rotate(-8deg) scale(1.08); }
+  /* Publishing: the monogram comes forward */
+  #div-publishing:is(:hover, :focus-within, .is-seen) .row-plate img { transform: scale(1.06); filter: contrast(1.4); }
+}
+@keyframes trace { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
+
 /* Canvas: a mosaic of colored tiles, publishing as the anchor */
 .directory[data-layout="canvas"] .rows {
   display: grid; grid-template-columns: repeat(4, minmax(0, 1fr));
@@ -290,7 +337,19 @@ a.row-inner:focus-visible { outline-offset: -2px; }
   border-color: color-mix(in srgb, var(--on) 40%, transparent);
 }
 .directory[data-layout="canvas"] .row:hover .row-inner { background: none; }
-.directory[data-layout="canvas"] .row:hover .row-plate { transform: scale(1.02); }
+.directory[data-layout="canvas"] .row-inner { transition: transform 300ms cubic-bezier(.2,.7,.2,1), box-shadow 300ms ease; }
+.directory[data-layout="canvas"] .row-inner::after {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.22), transparent 55%);
+  transition: opacity 300ms ease;
+}
+.directory[data-layout="canvas"] .row:hover .row-inner::after { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .directory[data-layout="canvas"] .row:hover .row-inner {
+    transform: perspective(900px) rotateX(var(--ry, 0deg)) rotateY(var(--rx, 0deg)) translateY(-3px);
+    box-shadow: 0 18px 40px -24px rgba(23, 27, 38, .45);
+  }
+}
 
 /* Slider: one division at a time, tabs + arrows */
 .slider-nav {
@@ -354,6 +413,8 @@ a.row-inner:focus-visible { outline-offset: -2px; }
   .directory[data-layout="slider"] .row-status { grid-column: 1; grid-row: auto; }
 }
 @media (max-width: 640px) {
+  .directory[data-layout="carousel"] .rows { grid-auto-columns: 74%; margin: 0 -16px; padding: 12px 16px 8px; scroll-padding-left: 16px; }
+  .carousel-nav .slider-arrows { display: none; }
   .directory[data-layout="columns"] .rows {
     grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 74%;
     overflow-x: auto; scroll-snap-type: x mandatory; margin: 0 -16px; padding: 12px 16px 12px;

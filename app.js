@@ -50,7 +50,7 @@
   }
 
   // Which divisions layout to use: ?layout=... (for previewing) or content.js
-  var LAYOUTS = ["list", "columns", "canvas", "slider"];
+  var LAYOUTS = ["list", "columns", "carousel", "canvas", "slider"];
   function pickLayout() {
     var q = new URLSearchParams(location.search).get("layout");
     if (q && LAYOUTS.indexOf(q) > -1) return q;
@@ -133,7 +133,7 @@
             v.setAttribute("class", "mark-mountain");
             v.setAttribute("preserveAspectRatio", "none");
             var vp = volcanoPaths();
-            v.innerHTML = '<path class="mtn-fill" d="' + vp.fill + '"/><path class="mtn-line" d="' + vp.line + '"/>';
+            v.innerHTML = '<path class="mtn-fill" d="' + vp.fill + '"/><path class="mtn-line" pathLength="100" d="' + vp.line + '"/>';
             plate.appendChild(v);
           }
         }
@@ -147,6 +147,8 @@
       var section = document.getElementById("divisions");
       section.setAttribute("data-layout", layout);
       buildSlider(t);
+      buildCarousel(t);
+      watchTouch();
     }
 
     // About paragraphs
@@ -258,6 +260,85 @@
       count.textContent = (active + 1) + " / " + n;
     }
     go(active, false);
+  }
+
+  // Carousel layout: equal cards in a horizontal track, arrows + drag + progress
+  function buildCarousel(t) {
+    var old = document.getElementById("carousel-nav");
+    if (old) old.remove();
+    if (layout !== "carousel") return;
+    var track = document.getElementById("rows");
+    var nav = el("div", "carousel-nav"); nav.id = "carousel-nav";
+    var progress = el("div", "carousel-progress"); progress.setAttribute("aria-hidden", "true");
+    var thumb = el("span", "carousel-thumb"); progress.appendChild(thumb);
+    var prev = el("button", "slider-arrow", "\u2190"); prev.type = "button"; prev.setAttribute("aria-label", t.previous || "Previous");
+    var next = el("button", "slider-arrow", "\u2192"); next.type = "button"; next.setAttribute("aria-label", t.next || "Next");
+    var arrows = el("div", "slider-arrows"); arrows.appendChild(prev); arrows.appendChild(next);
+    nav.appendChild(progress); nav.appendChild(arrows);
+    track.parentNode.insertBefore(nav, track.nextSibling);
+
+    function step() {
+      var card = track.querySelector(".row");
+      var gap = parseFloat(getComputedStyle(track).columnGap) || 0;
+      return card ? card.getBoundingClientRect().width + gap : 300;
+    }
+    function update() {
+      var max = track.scrollWidth - track.clientWidth;
+      var ratio = track.clientWidth / track.scrollWidth;
+      var pos = max > 0 ? track.scrollLeft / max : 0;
+      thumb.style.width = (ratio * 100) + "%";
+      thumb.style.left = (pos * (100 - ratio * 100)) + "%";
+      prev.disabled = track.scrollLeft <= 2;
+      next.disabled = track.scrollLeft >= max - 2;
+      nav.hidden = max <= 2;
+    }
+    prev.addEventListener("click", function () { track.scrollBy({ left: -step(), behavior: "smooth" }); });
+    next.addEventListener("click", function () { track.scrollBy({ left: step(), behavior: "smooth" }); });
+    track.addEventListener("scroll", update, { passive: true });
+    window.addEventListener("resize", update);
+
+    // Drag to scroll with a mouse (touch screens already swipe)
+    var down = false, startX = 0, startLeft = 0, moved = false;
+    track.addEventListener("pointerdown", function (e) {
+      if (e.pointerType !== "mouse") return;
+      down = true; moved = false; startX = e.clientX; startLeft = track.scrollLeft;
+      track.classList.add("is-dragging");
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!down) return;
+      var dx = e.clientX - startX;
+      if (Math.abs(dx) > 4) moved = true;
+      track.scrollLeft = startLeft - dx;
+    });
+    window.addEventListener("pointerup", function () {
+      if (!down) return;
+      down = false; track.classList.remove("is-dragging");
+    });
+    track.addEventListener("click", function (e) { if (moved) { e.preventDefault(); e.stopPropagation(); moved = false; } }, true);
+    track.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    update();
+  }
+
+  // Canvas tiles lean slightly toward the pointer and catch a soft light
+  document.addEventListener("pointermove", function (e) {
+    if (layout !== "canvas" || e.pointerType !== "mouse") return;
+    var inner = e.target.closest && e.target.closest("#rows .row-inner");
+    if (!inner) return;
+    var r = inner.getBoundingClientRect();
+    var x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+    inner.style.setProperty("--mx", (x * 100) + "%");
+    inner.style.setProperty("--my", (y * 100) + "%");
+    inner.style.setProperty("--rx", ((x - 0.5) * 5).toFixed(2) + "deg");
+    inner.style.setProperty("--ry", ((0.5 - y) * 5).toFixed(2) + "deg");
+  });
+
+  // On touch screens there is no hover, so each mark plays its moment once it scrolls into view
+  function watchTouch() {
+    if (!window.matchMedia || !window.matchMedia("(hover: none)").matches || !("IntersectionObserver" in window)) return;
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { if (en.isIntersecting) { en.target.classList.add("is-seen"); io.unobserve(en.target); } });
+    }, { threshold: 0.6 });
+    document.querySelectorAll("#rows .row").forEach(function (li) { io.observe(li); });
   }
 
   // In slider mode, the hero band picks the slide instead of jumping to a row
