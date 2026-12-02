@@ -6,7 +6,7 @@
   Catalog:
     Leave `catalog` empty and the page shows a "request a playlist" panel instead.
     Add songs like this and they appear as a list with a play/listen link:
-      { title: "Song title", writers: "Chipi Stickman", genre: "Cinematic",
+      { title: "Song title", writers: "Jose Alejandro Estrada", genre: "Cinematic",
         mood: "Tense, building", length: "2:48", listen: "https://..." }
 
   Writers:
@@ -27,7 +27,7 @@ window.WMP = {
 
   writers: [
     {
-      name: "Chipi Stickman",
+      name: "Jose Alejandro Estrada",
       role: "Composer and producer",
       link: "https://chipistickman.com"
     }
@@ -64,7 +64,7 @@ window.WMP = {
       writersTitle: "Writers",
       writersIntro: "The writers whose work we publish and represent.",
       writerBios: {
-        "Chipi Stickman":
+        "Jose Alejandro Estrada":
           "Film composer and music producer writing since 2011, across feature film, games, advertising, podcasts and production libraries, with filmmakers around the world."
       },
       writerLink: "Visit site",
