@@ -25,10 +25,13 @@ window.SITE = {
   email: "info@westgar.net", // TODO: confirm the address you want public
   city: "Los Angeles, California",
 
+  // `color` is each division's signature color, used for its tab and the
+  // striped band at the top of the page. Any hex color works.
   divisions: [
-    { id: "el-manin", name: "El Manin Records", url: null },
-    { id: "lycaste", name: "Lycaste Skinneri Studio", url: null },
-    { id: "westgar-sound", name: "Westgar Sound Company", url: null }
+    { id: "publishing", name: "Westgar Music Publishing", color: "#2D3FA0", url: null },
+    { id: "el-manin", name: "El Manin Records", color: "#B8302F", url: null },
+    { id: "lycaste", name: "Lycaste Skinneri Studio", color: "#A8487E", url: null },
+    { id: "westgar-sound", name: "Westgar Sound Company", color: "#C98E1C", url: null }
   ],
 
   text: {
@@ -36,21 +39,22 @@ window.SITE = {
       langName: "English",
       pageTitle: "Westgar",
       metaDescription:
-        "Westgar is a Los Angeles company in music and sound, and the parent of El Manin Records, Lycaste Skinneri Studio and Westgar Sound Company.",
+        "Westgar is a Los Angeles company in music and sound, and the parent of Westgar Music Publishing, El Manin Records, Lycaste Skinneri Studio and Westgar Sound Company.",
 
       navDivisions: "Divisions",
       navAbout: "About",
       navContact: "Contact",
 
       heroLine:
-        "A Los Angeles company in music and sound for picture, and the home of three independent divisions.",
+        "A Los Angeles company in music and sound for picture, and the home of four independent divisions.",
 
       directoryTitle: "Divisions",
-      directoryNote: "Each division operates under its own name. Their sites are on the way.",
+      directoryNote: "Each division works under its own name. Their sites are on the way.",
       comingSoon: "Site coming soon",
       visit: "Visit site",
 
       divisionText: {
+        "publishing": "Music publishing: catalog, licensing and sync for film, television, games and advertising.",
         "el-manin": "Independent record label.",
         "lycaste": "Recording and music production studio.",
         "westgar-sound": "Sound for picture: editorial, design and mixing for film, series and games."
@@ -58,7 +62,7 @@ window.SITE = {
 
       aboutTitle: "About",
       aboutBody: [
-        "Westgar brings together work in records, studio production and post-production sound under one company.",
+        "Westgar brings together music publishing, records, studio production and post-production sound under one company.",
         "The divisions share people, rooms and standards, and each keeps its own focus and its own name."
       ],
 
@@ -66,7 +70,7 @@ window.SITE = {
       contactBody: "For business with Westgar or any of its divisions, write to",
 
       footerDivisions:
-        "El Manin Records, Lycaste Skinneri Studio and Westgar Sound Company are divisions of Westgar.",
+        "Westgar Music Publishing, El Manin Records, Lycaste Skinneri Studio and Westgar Sound Company are divisions of Westgar.",
       footerRights: "All rights reserved.",
 
       notFoundTitle: "This page doesn’t exist",

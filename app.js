@@ -40,19 +40,43 @@
       if (typeof t[key] === "string") n.textContent = t[key];
     });
 
-    // Directory board
-    var list = document.getElementById("board-list");
-    if (list) {
-      list.innerHTML = "";
+    // Signature stripe, band and division rows
+    var stripe = document.getElementById("stripe");
+    if (stripe) {
+      stripe.innerHTML = "";
       S.divisions.forEach(function (d) {
-        var li = el("li", "board-row");
-        var inner = d.url ? el("a", "board-link") : el("div", "board-link");
+        var seg = el("span"); seg.style.background = d.color; stripe.appendChild(seg);
+      });
+    }
+
+    var band = document.getElementById("band");
+    if (band) {
+      band.innerHTML = "";
+      S.divisions.forEach(function (d) {
+        var a = el("a", "band-seg");
+        a.href = "#div-" + d.id;
+        a.style.setProperty("--c", d.color);
+        a.appendChild(el("span", "band-bar"));
+        a.appendChild(el("span", "band-name", d.name));
+        band.appendChild(a);
+      });
+    }
+
+    var rows = document.getElementById("rows");
+    if (rows) {
+      rows.innerHTML = "";
+      S.divisions.forEach(function (d) {
+        var li = el("li", "row");
+        li.id = "div-" + d.id;
+        li.style.setProperty("--c", d.color);
+        var inner = d.url ? el("a", "row-inner") : el("div", "row-inner");
         if (d.url) inner.href = d.url;
-        inner.appendChild(el("span", "board-name", d.name));
-        inner.appendChild(el("span", "board-desc", (t.divisionText && t.divisionText[d.id]) || ""));
-        inner.appendChild(el("span", "board-status" + (d.url ? " is-live" : ""), d.url ? t.visit : t.comingSoon));
+        inner.appendChild(el("span", "row-tab"));
+        inner.appendChild(el("span", "row-name", d.name));
+        inner.appendChild(el("span", "row-desc", (t.divisionText && t.divisionText[d.id]) || ""));
+        inner.appendChild(el("span", "row-status" + (d.url ? " is-live" : ""), d.url ? t.visit : t.comingSoon));
         li.appendChild(inner);
-        list.appendChild(li);
+        rows.appendChild(li);
       });
     }
 
