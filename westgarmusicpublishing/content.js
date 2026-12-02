@@ -60,9 +60,15 @@ window.WMP = {
   // Individual songs for sync (optional, for a future supervisor list)
   catalog: [],
 
+  //   name       - how the writer is shown on the page
+  //   registered - name as registered with their PRO (for cue sheets and splits), optional
+  //   pro        - performing rights organization, optional
   writers: [
     {
-      name: "Jose Alejandro Estrada",
+      id: "chipi",
+      name: "Jose 'Chipi' Estrada",
+      registered: "Jose Alejandro Estrada", // update after the ASCAP name change
+      pro: "ASCAP",
       role: "Composer and producer",
       link: "https://chipistickman.com"
     }
@@ -116,10 +122,11 @@ window.WMP = {
       writersTitle: "Writers",
       writersIntro: "The writers whose work we publish and represent.",
       writerBios: {
-        "Jose Alejandro Estrada":
+        chipi:
           "Film composer and music producer writing since 2011, across feature film, games, advertising, podcasts and production libraries, with filmmakers around the world."
       },
       writerLink: "Visit site",
+      writerRegistered: "Registered as",
 
       licensingTitle: "Licensing",
       licensingIntro:

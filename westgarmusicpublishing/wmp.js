@@ -259,8 +259,12 @@
       var li = el("li", "writer");
       li.appendChild(el("h3", null, w.name));
       if (w.role) li.appendChild(el("p", "writer-role", w.role));
-      var bio = t.writerBios && t.writerBios[w.name];
+      var bio = t.writerBios && (t.writerBios[w.id] || t.writerBios[w.name]);
       if (bio) li.appendChild(el("p", "writer-bio", bio));
+      if (w.registered || w.pro) {
+        var reg = [w.registered, w.pro ? "(" + w.pro + ")" : ""].filter(Boolean).join(" ");
+        li.appendChild(el("p", "writer-reg", (w.registered ? t.writerRegistered + " " : "") + reg));
+      }
       if (w.link) { var a = el("a", null, t.writerLink); a.href = w.link; a.target = "_blank"; a.rel = "noopener"; li.appendChild(a); }
       ul.appendChild(li);
     });
