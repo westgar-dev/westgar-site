@@ -251,7 +251,8 @@ a:hover { color: var(--muted); }
 .em-win .em-bar i:nth-child(n+9) { background: #E4E1D3; }
 
 /* Sixth State Studios: placeholder ram */
-.mark-ram { width: 74%; height: auto; color: #5A5D62; transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+.mark-ram { width: 66%; height: auto; color: #56708C; --ram-gap: #F4F1EA; transition: transform 700ms cubic-bezier(.2,.7,.2,1); }
+#div-sixth-state .row-plate { box-shadow: inset 0 0 0 1px #DAD5CA, inset 0 -6px 0 #A0544D; }
 
 /* Westgar Sound Company: letters over a volcano */
 .mark-volcano { justify-content: flex-start; }
@@ -349,7 +350,7 @@ a.row-inner:focus-visible { outline-offset: -2px; }
   .row:is(:hover, :focus-within, .is-seen) .mtn-line { stroke-dasharray: 100; animation: trace 1400ms cubic-bezier(.4,0,.2,1) both; stroke: rgba(255,255,255,.6); }
   .row:is(:hover, :focus-within, .is-seen) .mtn-fill { fill: rgba(255,255,255,.14); }
   /* Sixth State: the ram lowers its head, ready to charge */
-  #div-sixth-state:is(:hover, :focus-within, .is-seen) .mark-ram { transform: rotate(-6deg) translateY(4%) scale(1.04); }
+  #div-sixth-state:is(:hover, :focus-within, .is-seen) .mark-ram { transform: translateY(5%) scale(1.04); }
   /* Publishing: the monogram comes forward */
   #div-publishing:is(:hover, :focus-within, .is-seen) .row-plate img { transform: scale(1.06); filter: contrast(1.4); }
 }

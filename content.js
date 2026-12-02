@@ -42,8 +42,8 @@ window.SITE = {
       logo: "images/divisions/publishing-mark.webp", plate: "#FBFBF8", url: "/westgarmusicpublishing/" },
     { id: "el-manin", name: "El Manin Records", color: "#5E7D5A",
       mark: { letters: "EM", style: "cdbar" }, url: "/elmaninrecords/" },
-    { id: "sixth-state", name: "Sixth State Studios", color: "#E6E4DE", edge: "#B3B0A8",
-      mark: { style: "ram" }, plate: "#E9E7E1", url: "/sixthstatestudios/" },
+    { id: "sixth-state", name: "Sixth State Studios", color: "#56708C", detail: "#A0544D",
+      mark: { style: "ram" }, plate: "#F4F1EA", url: "/sixthstatestudios/" },
     { id: "westgar-sound", name: "Westgar Sound Company", color: "#4D4E50",
       mark: { letters: "WSC", style: "volcano" }, url: "/westgarsoundcompany/" }
   ],
