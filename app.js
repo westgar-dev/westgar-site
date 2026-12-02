@@ -87,16 +87,17 @@
         } else if (d.mark) {
           plate.classList.add("has-mark", "mark-" + d.mark.style);
           plate.setAttribute("aria-hidden", "true");
-          plate.appendChild(el("span", "mark-letters", d.mark.letters));
+          var letters = el("span", "mark-letters", d.mark.letters);
+          plate.appendChild(letters);
           if (d.mark.style === "download") {
             var bar = el("span", "mark-bar");
             for (var i = 0; i < 10; i++) bar.appendChild(el("i"));
             plate.appendChild(bar);
           } else if (d.mark.style === "volcano") {
             var v = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-            v.setAttribute("viewBox", "0 0 100 36");
+            v.setAttribute("viewBox", "0 0 100 72");
             v.setAttribute("class", "mark-mountain");
-            v.innerHTML = '<path d="M0 36 L30 9 Q34 5.5 38 7.5 L44 11 L50 6.5 L56 10 Q63 5.5 67 9 L100 36 Z"/>';
+            v.innerHTML = '<path d="M-6 72 C18 58 34 34 43 8 Q50 3 57 8 C66 34 82 58 106 72 Z"/>';
             plate.appendChild(v);
           }
         }

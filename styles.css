@@ -197,9 +197,11 @@ a:hover { color: var(--muted); }
 @keyframes fillseg { to { background: #fff; } }
 
 /* Westgar Sound Company: letters over a volcano */
-.mark-volcano { justify-content: flex-start; padding-top: calc(var(--s) * 0.2); }
-.mark-volcano .mark-letters { font-size: calc(var(--s) * 0.24); letter-spacing: 0.06em; }
-.mark-mountain { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; fill: #8E9298; }
+.mark-volcano .mark-letters {
+  position: relative; z-index: 1;
+  font-size: calc(var(--s) * 0.3); letter-spacing: 0.01em;
+}
+.mark-mountain { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; fill: rgba(255, 255, 255, 0.12); }
 .row-name {
   font-family: var(--serif); font-size: clamp(28px, 3vw, 38px);
   line-height: 1.08; letter-spacing: -0.01em;
