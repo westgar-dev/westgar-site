@@ -33,7 +33,7 @@ window.SITE = {
     { id: "publishing", name: "Westgar Music Publishing", color: "#8E9298", url: null },
     { id: "el-manin", name: "El Manin Records", color: "#D6402C", url: null },
     { id: "lycaste", name: "Lycaste Skinneri Studio", color: "#EEE6E8", edge: "#B5ABB0", url: null },
-    { id: "westgar-sound", name: "Westgar Sound Company", color: "#33363C", detail: "#C98E1C", url: null }
+    { id: "westgar-sound", name: "Westgar Sound Company", color: "#4D4E50", detail: "#C98E1C", url: null }
   ],
 
   text: {

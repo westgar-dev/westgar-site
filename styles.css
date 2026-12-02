@@ -22,6 +22,7 @@
 :root {
   --paper: #F4F5F1;
   --ink: #171B26;
+  --brand: #4D4E50; /* the Westgar lettering */
   --muted: #5A606B;
   --rule: #D8DAD2;
   --link: #171B26;
@@ -74,10 +75,8 @@ a:hover { color: var(--muted); }
   display: flex; align-items: center; justify-content: space-between;
   gap: 24px; min-height: 76px;
 }
-.wordmark {
-  font-family: var(--serif); font-size: 27px; color: var(--ink);
-  text-decoration: none; letter-spacing: -0.005em;
-}
+.wordmark { display: block; line-height: 0; }
+.wordmark img { display: block; height: 26px; width: auto; }
 .nav { display: flex; align-items: center; gap: 30px; font-size: 15px; font-weight: 500; }
 .nav a { color: var(--ink); text-decoration: none; }
 .nav a:hover { text-decoration: underline; }
@@ -98,12 +97,8 @@ a:hover { color: var(--muted); }
   padding-top: clamp(48px, 9vw, 120px);
   padding-bottom: clamp(56px, 8vw, 104px);
 }
-.hero-mark {
-  grid-column: 1; margin: 0 0 0 -0.035em;
-  font-family: var(--serif); font-weight: 400;
-  font-size: clamp(78px, 15.5vw, 204px);
-  line-height: 0.95; letter-spacing: -0.025em;
-}
+.hero-mark { grid-column: 1; margin: 0; line-height: 0; }
+.hero-mark img { display: block; width: 100%; max-width: 760px; height: auto; }
 .hero-line {
   grid-column: 2; align-self: end;
   margin: 0 0 0.6em; font-size: 19px; line-height: 1.45; color: var(--ink);
@@ -227,7 +222,7 @@ a.row-inner:focus-visible { outline-offset: -2px; }
 @media (max-width: 640px) {
   :root { --gutter: 16px; }
   .header-inner { min-height: 64px; }
-  .wordmark { font-size: 24px; }
+  .wordmark img { height: 22px; }
   .nav { gap: 18px; font-size: 14px; }
   .band { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
   .band-name { font-size: 13px; }
