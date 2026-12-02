@@ -21,6 +21,9 @@ window.SITE = {
   defaultLang: "en",
   languages: ["en"],
 
+  // How the divisions are shown: "list", "columns", "canvas" or "slider"
+  layout: "list",
+
   // Shared across languages
   email: "info@westgar.net", // TODO: confirm the address you want public
   city: "Los Angeles, California",
@@ -62,6 +65,8 @@ window.SITE = {
       directoryNote: "Each division works under its own name. Their sites are on the way.",
       comingSoon: "Site coming soon",
       visit: "Visit site",
+      previous: "Previous division",
+      next: "Next division",
 
       divisionText: {
         "publishing": "Music publishing: catalog, licensing and sync for film, television, games and advertising.",

@@ -26,6 +26,39 @@
     return n;
   }
 
+  // Westgar Sound Company placeholder: a volcano whose base turns into a sine wave
+  function volcanoPaths() {
+    var pts = [];
+    for (var i = 0; i <= 200; i++) {
+      var x = i / 2, d = Math.abs(x - 50);
+      var y = 66 - 62 * Math.exp(-d / 12);
+      var t = Math.min(1, Math.max(0, (d - 17) / 10)), w = t * t * (3 - 2 * t);
+      y -= 3.6 * Math.sin(2 * Math.PI * (d - 17) / 9) * w;
+      if (d < 4) y = 66 - 62 * Math.exp(-4 / 12) + 3.6 * Math.exp(-Math.pow(d / 2.2, 2));
+      pts.push(x.toFixed(1) + " " + y.toFixed(1));
+    }
+    var top = pts.join(" ");
+    return { fill: "M0 72 L" + top + " L100 72Z", line: "M" + top };
+  }
+
+  // Light or dark text on top of a color
+  function onColor(hex) {
+    var h = (hex || "#000").replace("#", "");
+    if (h.length === 3) h = h.replace(/./g, "$&$&");
+    var r = parseInt(h.substr(0, 2), 16), g = parseInt(h.substr(2, 2), 16), b = parseInt(h.substr(4, 2), 16);
+    return (0.299 * r + 0.587 * g + 0.114 * b) > 160 ? "#171B26" : "#FFFFFF";
+  }
+
+  // Which divisions layout to use: ?layout=... (for previewing) or content.js
+  var LAYOUTS = ["list", "columns", "canvas", "slider"];
+  function pickLayout() {
+    var q = new URLSearchParams(location.search).get("layout");
+    if (q && LAYOUTS.indexOf(q) > -1) return q;
+    return LAYOUTS.indexOf(S.layout) > -1 ? S.layout : "list";
+  }
+  var layout = pickLayout();
+  var active = 0;
+
   function paint(node, d) {
     node.style.setProperty("--c", d.color);
     node.style.setProperty("--edge", d.edge || "transparent");
@@ -76,6 +109,7 @@
         var li = el("li", "row");
         li.id = "div-" + d.id;
         paint(li, d);
+        li.style.setProperty("--on", onColor(d.plate || d.color));
         var inner = d.url ? el("a", "row-inner") : el("div", "row-inner");
         if (d.url) inner.href = d.url;
         var plate = el("span", "row-plate" + (d.logo ? " has-logo" : ""));
@@ -98,7 +132,8 @@
             v.setAttribute("viewBox", "0 0 100 72");
             v.setAttribute("class", "mark-mountain");
             v.setAttribute("preserveAspectRatio", "none");
-            v.innerHTML = '<path class="mtn-fill" d="M0 72 L0.0 68.2 0.5 67.3 1.0 66.2 1.5 64.9 2.0 63.6 2.5 62.5 3.0 61.6 3.5 61.2 4.0 61.1 4.5 61.5 5.0 62.2 5.5 63.2 6.0 64.4 6.5 65.6 7.0 66.6 7.5 67.3 8.0 67.7 8.5 67.6 9.0 67.1 9.5 66.2 10.0 65.0 10.5 63.7 11.0 62.4 11.5 61.2 12.0 60.3 12.5 59.7 13.0 59.6 13.5 59.9 14.0 60.6 14.5 61.6 15.0 62.6 15.5 63.7 16.0 64.7 16.5 65.3 17.0 65.6 17.5 65.4 18.0 64.8 18.5 63.8 19.0 62.5 19.5 61.1 20.0 59.7 20.5 58.4 21.0 57.4 21.5 56.7 22.0 56.4 22.5 56.6 23.0 57.2 23.5 58.0 24.0 58.9 24.5 59.8 25.0 60.4 25.5 60.6 26.0 60.4 26.5 59.8 27.0 58.9 27.5 57.8 28.0 56.7 28.5 55.7 29.0 54.8 29.5 54.1 30.0 53.6 30.5 53.2 31.0 52.9 31.5 52.5 32.0 52.1 32.5 51.6 33.0 51.0 33.5 50.3 34.0 49.7 34.5 49.0 35.0 48.2 35.5 47.5 36.0 46.7 36.5 45.9 37.0 45.0 37.5 44.1 38.0 43.2 38.5 42.2 39.0 41.2 39.5 40.2 40.0 39.1 40.5 37.9 41.0 36.7 41.5 35.5 42.0 34.2 42.5 32.8 43.0 31.4 43.5 29.9 44.0 28.4 44.5 26.8 45.0 25.1 45.5 23.4 46.0 21.6 46.5 21.9 47.0 22.1 47.5 22.6 48.0 23.2 48.5 23.8 49.0 24.5 49.5 25.0 50.0 25.2 50.5 25.0 51.0 24.5 51.5 23.8 52.0 23.2 52.5 22.6 53.0 22.1 53.5 21.9 54.0 21.6 54.5 23.4 55.0 25.1 55.5 26.8 56.0 28.4 56.5 29.9 57.0 31.4 57.5 32.8 58.0 34.2 58.5 35.5 59.0 36.7 59.5 37.9 60.0 39.1 60.5 40.2 61.0 41.2 61.5 42.2 62.0 43.2 62.5 44.1 63.0 45.0 63.5 45.9 64.0 46.7 64.5 47.5 65.0 48.2 65.5 49.0 66.0 49.7 66.5 50.3 67.0 51.0 67.5 51.6 68.0 52.1 68.5 52.5 69.0 52.9 69.5 53.2 70.0 53.6 70.5 54.1 71.0 54.8 71.5 55.7 72.0 56.7 72.5 57.8 73.0 58.9 73.5 59.8 74.0 60.4 74.5 60.6 75.0 60.4 75.5 59.8 76.0 58.9 76.5 58.0 77.0 57.2 77.5 56.6 78.0 56.4 78.5 56.7 79.0 57.4 79.5 58.4 80.0 59.7 80.5 61.1 81.0 62.5 81.5 63.8 82.0 64.8 82.5 65.4 83.0 65.6 83.5 65.3 84.0 64.7 84.5 63.7 85.0 62.6 85.5 61.6 86.0 60.6 86.5 59.9 87.0 59.6 87.5 59.7 88.0 60.3 88.5 61.2 89.0 62.4 89.5 63.7 90.0 65.0 90.5 66.2 91.0 67.1 91.5 67.6 92.0 67.7 92.5 67.3 93.0 66.6 93.5 65.6 94.0 64.4 94.5 63.2 95.0 62.2 95.5 61.5 96.0 61.1 96.5 61.2 97.0 61.6 97.5 62.5 98.0 63.6 98.5 64.9 99.0 66.2 99.5 67.3 100.0 68.2 L100 72Z"/><path class="mtn-line" d="M0.0 68.2 0.5 67.3 1.0 66.2 1.5 64.9 2.0 63.6 2.5 62.5 3.0 61.6 3.5 61.2 4.0 61.1 4.5 61.5 5.0 62.2 5.5 63.2 6.0 64.4 6.5 65.6 7.0 66.6 7.5 67.3 8.0 67.7 8.5 67.6 9.0 67.1 9.5 66.2 10.0 65.0 10.5 63.7 11.0 62.4 11.5 61.2 12.0 60.3 12.5 59.7 13.0 59.6 13.5 59.9 14.0 60.6 14.5 61.6 15.0 62.6 15.5 63.7 16.0 64.7 16.5 65.3 17.0 65.6 17.5 65.4 18.0 64.8 18.5 63.8 19.0 62.5 19.5 61.1 20.0 59.7 20.5 58.4 21.0 57.4 21.5 56.7 22.0 56.4 22.5 56.6 23.0 57.2 23.5 58.0 24.0 58.9 24.5 59.8 25.0 60.4 25.5 60.6 26.0 60.4 26.5 59.8 27.0 58.9 27.5 57.8 28.0 56.7 28.5 55.7 29.0 54.8 29.5 54.1 30.0 53.6 30.5 53.2 31.0 52.9 31.5 52.5 32.0 52.1 32.5 51.6 33.0 51.0 33.5 50.3 34.0 49.7 34.5 49.0 35.0 48.2 35.5 47.5 36.0 46.7 36.5 45.9 37.0 45.0 37.5 44.1 38.0 43.2 38.5 42.2 39.0 41.2 39.5 40.2 40.0 39.1 40.5 37.9 41.0 36.7 41.5 35.5 42.0 34.2 42.5 32.8 43.0 31.4 43.5 29.9 44.0 28.4 44.5 26.8 45.0 25.1 45.5 23.4 46.0 21.6 46.5 21.9 47.0 22.1 47.5 22.6 48.0 23.2 48.5 23.8 49.0 24.5 49.5 25.0 50.0 25.2 50.5 25.0 51.0 24.5 51.5 23.8 52.0 23.2 52.5 22.6 53.0 22.1 53.5 21.9 54.0 21.6 54.5 23.4 55.0 25.1 55.5 26.8 56.0 28.4 56.5 29.9 57.0 31.4 57.5 32.8 58.0 34.2 58.5 35.5 59.0 36.7 59.5 37.9 60.0 39.1 60.5 40.2 61.0 41.2 61.5 42.2 62.0 43.2 62.5 44.1 63.0 45.0 63.5 45.9 64.0 46.7 64.5 47.5 65.0 48.2 65.5 49.0 66.0 49.7 66.5 50.3 67.0 51.0 67.5 51.6 68.0 52.1 68.5 52.5 69.0 52.9 69.5 53.2 70.0 53.6 70.5 54.1 71.0 54.8 71.5 55.7 72.0 56.7 72.5 57.8 73.0 58.9 73.5 59.8 74.0 60.4 74.5 60.6 75.0 60.4 75.5 59.8 76.0 58.9 76.5 58.0 77.0 57.2 77.5 56.6 78.0 56.4 78.5 56.7 79.0 57.4 79.5 58.4 80.0 59.7 80.5 61.1 81.0 62.5 81.5 63.8 82.0 64.8 82.5 65.4 83.0 65.6 83.5 65.3 84.0 64.7 84.5 63.7 85.0 62.6 85.5 61.6 86.0 60.6 86.5 59.9 87.0 59.6 87.5 59.7 88.0 60.3 88.5 61.2 89.0 62.4 89.5 63.7 90.0 65.0 90.5 66.2 91.0 67.1 91.5 67.6 92.0 67.7 92.5 67.3 93.0 66.6 93.5 65.6 94.0 64.4 94.5 63.2 95.0 62.2 95.5 61.5 96.0 61.1 96.5 61.2 97.0 61.6 97.5 62.5 98.0 63.6 98.5 64.9 99.0 66.2 99.5 67.3 100.0 68.2"/>';
+            var vp = volcanoPaths();
+            v.innerHTML = '<path class="mtn-fill" d="' + vp.fill + '"/><path class="mtn-line" d="' + vp.line + '"/>';
             plate.appendChild(v);
           }
         }
@@ -109,6 +144,9 @@
         li.appendChild(inner);
         rows.appendChild(li);
       });
+      var section = document.getElementById("divisions");
+      section.setAttribute("data-layout", layout);
+      buildSlider(t);
     }
 
     // About paragraphs
@@ -152,6 +190,85 @@
       if (n && t[k]) n.textContent = t[k];
     });
   }
+
+  // Slider layout: tabs + previous/next, one division at a time
+  function buildSlider(t) {
+    var section = document.getElementById("divisions");
+    var old = document.getElementById("slider-nav");
+    if (old) old.remove();
+    var items = Array.prototype.slice.call(document.querySelectorAll("#rows .row"));
+    if (layout !== "slider") { items.forEach(function (li) { li.classList.remove("is-active"); li.hidden = false; }); return; }
+
+    var nav = el("div", "slider-nav"); nav.id = "slider-nav";
+    var tabs = el("div", "slider-tabs"); tabs.setAttribute("role", "tablist");
+    tabs.setAttribute("aria-label", t.directoryTitle);
+    var prev = el("button", "slider-arrow", "\u2190"); prev.type = "button"; prev.setAttribute("aria-label", t.previous || "Previous");
+    var next = el("button", "slider-arrow", "\u2192"); next.type = "button"; next.setAttribute("aria-label", t.next || "Next");
+    var count = el("span", "slider-count");
+
+    S.divisions.forEach(function (d, i) {
+      var b = el("button", "slider-tab"); b.type = "button";
+      b.setAttribute("role", "tab"); b.id = "tab-" + d.id;
+      b.setAttribute("aria-controls", "div-" + d.id);
+      paint(b, d);
+      b.appendChild(el("span", "slider-tab-bar"));
+      b.appendChild(el("span", "slider-tab-name", d.name));
+      b.addEventListener("click", function () { go(i, false); });
+      b.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowRight") { e.preventDefault(); go(i + 1, true); }
+        if (e.key === "ArrowLeft") { e.preventDefault(); go(i - 1, true); }
+      });
+      tabs.appendChild(b);
+      items[i].setAttribute("role", "tabpanel");
+      items[i].setAttribute("aria-labelledby", b.id);
+    });
+
+    var arrows = el("div", "slider-arrows");
+    arrows.appendChild(prev); arrows.appendChild(count); arrows.appendChild(next);
+    nav.appendChild(tabs); nav.appendChild(arrows);
+    section.insertBefore(nav, document.getElementById("rows"));
+
+    prev.addEventListener("click", function () { go(active - 1, false); });
+    next.addEventListener("click", function () { go(active + 1, false); });
+
+    // Swipe on touch screens
+    var startX = null;
+    var list = document.getElementById("rows");
+    list.addEventListener("pointerdown", function (e) { startX = e.clientX; });
+    list.addEventListener("pointerup", function (e) {
+      if (startX === null) return;
+      var dx = e.clientX - startX; startX = null;
+      if (Math.abs(dx) > 50) go(active + (dx < 0 ? 1 : -1), false);
+    });
+
+    function go(i, focusTab) {
+      var n = items.length;
+      active = (i + n) % n;
+      items.forEach(function (li, k) {
+        var on = k === active;
+        li.classList.toggle("is-active", on);
+        li.hidden = !on;
+      });
+      Array.prototype.forEach.call(tabs.children, function (b, k) {
+        var on = k === active;
+        b.setAttribute("aria-selected", on ? "true" : "false");
+        b.tabIndex = on ? 0 : -1;
+        if (on && focusTab) b.focus();
+      });
+      count.textContent = (active + 1) + " / " + n;
+    }
+    go(active, false);
+  }
+
+  // In slider mode, the hero band picks the slide instead of jumping to a row
+  document.addEventListener("click", function (e) {
+    var a = e.target.closest && e.target.closest(".band-seg");
+    if (!a || layout !== "slider") return;
+    var id = a.getAttribute("href").replace("#div-", "");
+    var idx = S.divisions.map(function (d) { return d.id; }).indexOf(id);
+    var tab = document.querySelectorAll(".slider-tab")[idx];
+    if (tab) { e.preventDefault(); tab.click(); document.getElementById("divisions").scrollIntoView({ behavior: "smooth" }); }
+  });
 
   var y = document.getElementById("year");
   if (y) y.textContent = new Date().getFullYear();
