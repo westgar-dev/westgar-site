@@ -1,0 +1,216 @@
+/* Westgar Music Publishing page behaviour. Text lives in content.js. */
+(function () {
+  "use strict";
+  var W = window.WMP;
+  if (!W) return;
+  var STORE_KEY = "westgar-lang"; // shared with the main Westgar site
+  var t;
+
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  function pickLang() {
+    var langs = W.languages;
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q && langs.indexOf(q) > -1) return q;
+    try { var s = localStorage.getItem(STORE_KEY); if (s && langs.indexOf(s) > -1) return s; } catch (e) {}
+    var nav = (navigator.language || "").slice(0, 2).toLowerCase();
+    return langs.indexOf(nav) > -1 ? nav : W.defaultLang;
+  }
+
+  function render(lang) {
+    t = W.text[lang] || W.text[W.defaultLang];
+    document.documentElement.lang = lang;
+    document.title = t.pageTitle;
+    var md = document.querySelector('meta[name="description"]');
+    if (md) md.setAttribute("content", t.metaDescription);
+
+    document.querySelectorAll("[data-t]").forEach(function (n) {
+      var v = t[n.getAttribute("data-t")];
+      if (typeof v !== "string") return;
+      n.textContent = v;
+      if (n.hasAttribute("data-optional")) n.appendChild(el("span", "opt", " (" + t.optional + ")"));
+    });
+    document.querySelectorAll("[data-ph]").forEach(function (n) {
+      var v = t[n.getAttribute("data-ph")];
+      if (typeof v === "string") n.placeholder = v;
+    });
+
+    // Type-of-use options
+    var sel = document.getElementById("use-select");
+    if (sel) {
+      var cur = sel.value;
+      sel.innerHTML = "";
+      var ph = el("option", null, t.fUsePick); ph.value = ""; sel.appendChild(ph);
+      t.fUseOptions.forEach(function (o) { var op = el("option", null, o); op.value = o; sel.appendChild(op); });
+      sel.value = cur;
+    }
+
+    renderCatalog();
+    renderWriters();
+
+    var g = document.getElementById("guidelines");
+    if (g) { g.innerHTML = ""; (t.submissionsGuidelines || []).forEach(function (x) { g.appendChild(el("li", null, x)); }); }
+
+    var fe = document.getElementById("foot-email");
+    if (fe) { fe.href = "mailto:" + W.email; fe.textContent = W.email; }
+
+    renderLangSwitch(lang);
+  }
+
+  function renderCatalog() {
+    var box = document.getElementById("catalog-body");
+    if (!box) return;
+    box.innerHTML = "";
+    if (!W.catalog || !W.catalog.length) {
+      var e = el("div", "empty");
+      var txt = el("div");
+      txt.appendChild(el("h3", null, t.catalogEmptyTitle));
+      txt.appendChild(el("p", null, t.catalogEmptyBody));
+      var a = el("a", "btn btn-solid", t.catalogEmptyAction);
+      a.href = "#licensing";
+      a.addEventListener("click", function () {
+        var sel = document.getElementById("use-select");
+        if (sel) sel.value = t.fUseOptions[6] || "";
+        setTimeout(function () { var f = document.querySelector('#form-licensing [name="name"]'); if (f) f.focus({ preventScroll: true }); }, 400);
+      });
+      e.appendChild(txt); e.appendChild(a);
+      box.appendChild(e);
+      return;
+    }
+    var ul = el("ul", "tracks");
+    W.catalog.forEach(function (s) {
+      var li = el("li", "track");
+      li.appendChild(el("span", "track-title", s.title));
+      li.appendChild(el("span", "track-meta", [s.genre, s.mood, s.writers].filter(Boolean).join(", ")));
+      li.appendChild(el("span", "track-len", s.length || ""));
+      if (s.listen) {
+        var l = el("a", "track-listen", t.catalogListen); l.href = s.listen; l.target = "_blank"; l.rel = "noopener";
+        l.setAttribute("aria-label", t.catalogListen + ": " + s.title);
+        li.appendChild(l);
+      } else li.appendChild(el("span"));
+      ul.appendChild(li);
+    });
+    box.appendChild(ul);
+  }
+
+  function renderWriters() {
+    var ul = document.getElementById("writers-list");
+    if (!ul) return;
+    ul.innerHTML = "";
+    (W.writers || []).forEach(function (w) {
+      var li = el("li", "writer");
+      li.appendChild(el("h3", null, w.name));
+      if (w.role) li.appendChild(el("p", "writer-role", w.role));
+      var bio = t.writerBios && t.writerBios[w.name];
+      if (bio) li.appendChild(el("p", "writer-bio", bio));
+      if (w.link) { var a = el("a", null, t.writerLink); a.href = w.link; a.target = "_blank"; a.rel = "noopener"; li.appendChild(a); }
+      ul.appendChild(li);
+    });
+  }
+
+  function renderLangSwitch(lang) {
+    var box = document.getElementById("lang");
+    if (!box) return;
+    if (W.languages.length < 2) { box.hidden = true; return; }
+    box.hidden = false; box.innerHTML = "";
+    W.languages.forEach(function (code) {
+      var b = el("button", "lang-btn", code.toUpperCase());
+      b.type = "button";
+      b.setAttribute("aria-pressed", code === lang ? "true" : "false");
+      b.setAttribute("aria-label", (W.text[code] && W.text[code].langName) || code);
+      b.addEventListener("click", function () { try { localStorage.setItem(STORE_KEY, code); } catch (e) {} render(code); });
+      box.appendChild(b);
+    });
+  }
+
+  // ---------- Forms: validate, then open an email with everything filled in ----------
+  function clearError(field) {
+    var wrap = field.closest(".field, .check");
+    if (!wrap) return;
+    wrap.classList.remove("has-error");
+    var e = wrap.querySelector(".err"); if (e) e.remove();
+    field.removeAttribute("aria-invalid");
+  }
+  function setError(field, msg) {
+    var wrap = field.closest(".field, .check");
+    wrap.classList.add("has-error");
+    field.setAttribute("aria-invalid", "true");
+    var e = wrap.querySelector(".err");
+    if (!e) { e = el("span", "err"); e.id = "err-" + field.form.id + "-" + field.name; wrap.appendChild(e); }
+    e.textContent = msg;
+    field.setAttribute("aria-describedby", e.id);
+  }
+  function check(field) {
+    var v = (field.type === "checkbox") ? field.checked : field.value.trim();
+    if (field.required && !v) return field.type === "checkbox" ? t.errRights : t.errRequired;
+    if (field.type === "email" && v && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)) return t.errEmail;
+    if (field.type === "url" && v && !/^https?:\/\/\S+\.\S+/.test(v)) return t.errLink;
+    return null;
+  }
+
+  function wire(form, build) {
+    if (!form) return;
+    form.addEventListener("input", function (e) { if (e.target.name) clearError(e.target); });
+    form.addEventListener("change", function (e) { if (e.target.name) clearError(e.target); });
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var first = null;
+      Array.prototype.forEach.call(form.elements, function (f) {
+        if (!f.name) return;
+        clearError(f);
+        var msg = check(f);
+        if (msg) { setError(f, msg); if (!first) first = f; }
+      });
+      var summary = form.querySelector(".form-error");
+      if (first) { summary.textContent = t.errSummary; summary.hidden = false; first.focus(); return; }
+      summary.hidden = true;
+      var mail = build(form);
+      var href = "mailto:" + W.email + "?subject=" + encodeURIComponent(mail.subject) + "&body=" + encodeURIComponent(mail.body);
+      var sent = form.querySelector(".sent");
+      sent.textContent = "";
+      sent.appendChild(document.createTextNode(t.sentNote + " "));
+      var a = el("a", null, W.email); a.href = "mailto:" + W.email; sent.appendChild(a);
+      sent.appendChild(document.createTextNode("."));
+      sent.hidden = false;
+      form.setAttribute("data-mailto", href);
+      window.location.href = href;
+    });
+  }
+
+  function lines(form, pairs) {
+    return pairs.map(function (p) {
+      var f = form.elements[p[1]];
+      var v = f.type === "checkbox" ? (f.checked ? "Yes" : "No") : f.value.trim();
+      return v ? t[p[0]] + ": " + v : null;
+    }).filter(Boolean).join("\n");
+  }
+
+  wire(document.getElementById("form-licensing"), function (form) {
+    var f = form.elements;
+    return {
+      subject: t.mailLicensingSubject + ": " + f.project.value.trim() + " (" + f.use.value + ")",
+      body: lines(form, [["fName", "name"], ["fEmail", "email"], ["fCompany", "company"], ["fProject", "project"],
+        ["fUse", "use"], ["fMedia", "media"], ["fTerm", "term"], ["fDeadline", "deadline"], ["fBudget", "budget"],
+        ["fSongs", "songs"]]) + "\n\n" + t.fBrief + ":\n" + f.brief.value.trim() + "\n"
+    };
+  });
+
+  wire(document.getElementById("form-submission"), function (form) {
+    var f = form.elements;
+    var who = f.artist.value.trim() || f.name.value.trim();
+    return {
+      subject: t.mailSubmissionSubject + ": " + who,
+      body: lines(form, [["fName", "name"], ["fEmail", "email"], ["fArtist", "artist"], ["fGenre", "genre"],
+        ["fLink", "link"], ["fRights", "rights"]]) + (f.notes.value.trim() ? "\n\n" + t.fNotes + ":\n" + f.notes.value.trim() : "") + "\n"
+    };
+  });
+
+  var y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
+  render(pickLang());
+})();

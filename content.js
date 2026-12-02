@@ -39,7 +39,7 @@ window.SITE = {
   //            { letters: "EM", style: "download" } or { letters: "WSC", style: "volcano" }
   divisions: [
     { id: "publishing", name: "Westgar Music Publishing", color: "#8E9298",
-      logo: "images/divisions/publishing-mark.webp", plate: "#FBFBF8", url: null },
+      logo: "images/divisions/publishing-mark.webp", plate: "#FBFBF8", url: "/westgarmusicpublishing/" },
     { id: "el-manin", name: "El Manin Records", color: "#D6402C",
       mark: { letters: "EM", style: "download" }, url: null },
     { id: "lycaste", name: "Lycaste Skinneri Studio", color: "#EEE6E8", edge: "#B5ABB0",

@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Westgar Music Publishing</title>
+  <meta name="description" content="Westgar Music Publishing represents songs and scores for film, television, games and advertising. Licensing, sync and submissions, from Los Angeles.">
+  <meta property="og:title" content="Westgar Music Publishing">
+  <meta property="og:description" content="Songs and scores for film, television, games and advertising.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://westgar.net/westgarmusicpublishing/">
+  <meta name="theme-color" content="#FAFAF7">
+  <link rel="icon" href="/westgarmusicpublishing/images/favicon.png" type="image/png">
+  <link rel="preload" href="/fonts/jost-latin-200-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/westgarmusicpublishing/wmp.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/westgarmusicpublishing/">
+        <img src="/westgarmusicpublishing/images/wmp-monogram.webp" alt="" width="62" height="24">
+        <span data-t="heroName">Westgar Music Publishing</span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#catalog" data-t="navCatalog">Catalog</a>
+        <a href="#writers" data-t="navWriters">Writers</a>
+        <a href="#licensing" data-t="navLicensing">Licensing</a>
+        <a href="#submissions" data-t="navSubmissions">Submissions</a>
+        <div class="lang" id="lang" hidden></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-mark-wrap">
+          <div class="staff" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+          <h1 id="hero-title" class="hero-mark">
+            <img src="/westgarmusicpublishing/images/wmp-monogram.webp" alt="Westgar Music Publishing" width="627" height="240">
+          </h1>
+        </div>
+        <div class="hero-text">
+          <p class="hero-name" data-t="heroName">Westgar Music Publishing</p>
+          <p class="hero-line" data-t="heroLine">Songs and scores for film, television, games and advertising, published from Los Angeles.</p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="#licensing" data-t="heroLicense">License a song</a>
+            <a class="btn" href="#submissions" data-t="heroSubmit">Submit music</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="block wrap" aria-labelledby="catalog-title">
+      <div class="block-head">
+        <h2 id="catalog-title" data-t="catalogTitle">Catalog</h2>
+        <p class="block-intro" data-t="catalogIntro"></p>
+      </div>
+      <div class="block-body" id="catalog-body"></div>
+    </section>
+
+    <section id="writers" class="block wrap" aria-labelledby="writers-title">
+      <div class="block-head">
+        <h2 id="writers-title" data-t="writersTitle">Writers</h2>
+        <p class="block-intro" data-t="writersIntro"></p>
+      </div>
+      <div class="block-body"><ul class="writers" id="writers-list"></ul></div>
+    </section>
+
+    <section id="licensing" class="block wrap" aria-labelledby="licensing-title">
+      <div class="block-head">
+        <h2 id="licensing-title" data-t="licensingTitle">Licensing</h2>
+        <p class="block-intro" data-t="licensingIntro"></p>
+      </div>
+      <div class="block-body">
+        <form class="form" id="form-licensing" novalidate>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="grid">
+            <label class="field"><span data-t="fName"></span><input name="name" autocomplete="name" required></label>
+            <label class="field"><span data-t="fEmail"></span><input name="email" type="email" autocomplete="email" required></label>
+            <label class="field"><span data-t="fCompany" data-optional></span><input name="company" autocomplete="organization"></label>
+            <label class="field"><span data-t="fProject"></span><input name="project" required></label>
+            <label class="field"><span data-t="fUse"></span><select name="use" id="use-select" required></select></label>
+            <label class="field"><span data-t="fDeadline" data-optional></span><input name="deadline"></label>
+            <label class="field"><span data-t="fMedia" data-optional></span><input name="media" data-ph="fMediaHint"></label>
+            <label class="field"><span data-t="fTerm" data-optional></span><input name="term" data-ph="fTermHint"></label>
+            <label class="field"><span data-t="fBudget" data-optional></span><input name="budget"></label>
+            <label class="field"><span data-t="fSongs" data-optional></span><input name="songs"></label>
+            <label class="field field-wide"><span data-t="fBrief"></span><textarea name="brief" rows="5" required data-ph="fBriefHint"></textarea></label>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-solid" type="submit" data-t="sendLicensing">Write the licensing email</button>
+            <p class="sent" hidden></p>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <section id="submissions" class="block wrap" aria-labelledby="submissions-title">
+      <div class="block-head">
+        <h2 id="submissions-title" data-t="submissionsTitle">Submissions</h2>
+        <p class="block-intro" data-t="submissionsIntro"></p>
+        <ul class="guidelines" id="guidelines"></ul>
+      </div>
+      <div class="block-body">
+        <form class="form" id="form-submission" novalidate>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="grid">
+            <label class="field"><span data-t="fName"></span><input name="name" autocomplete="name" required></label>
+            <label class="field"><span data-t="fEmail"></span><input name="email" type="email" autocomplete="email" required></label>
+            <label class="field"><span data-t="fArtist" data-optional></span><input name="artist"></label>
+            <label class="field"><span data-t="fGenre" data-optional></span><input name="genre"></label>
+            <label class="field field-wide"><span data-t="fLink"></span><input name="link" type="url" inputmode="url" required data-ph="fLinkHint"></label>
+            <label class="field field-wide"><span data-t="fNotes" data-optional></span><textarea name="notes" rows="4"></textarea></label>
+            <label class="check field-wide"><input type="checkbox" name="rights" required><span data-t="fRights"></span></label>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-solid" type="submit" data-t="sendSubmission">Write the submission email</button>
+            <p class="sent" hidden></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p><span data-t="footerDivision">Westgar Music Publishing is a division of</span> <a href="/" class="westgar-link"><img src="/images/westgar-wordmark.svg" alt="Westgar" width="73" height="18"></a></p>
+      <p>© <span id="year">2026</span> Westgar Music Publishing. <span data-t="footerRights">All rights reserved.</span> <a id="foot-email" href="mailto:publishing@westgar.net">publishing@westgar.net</a></p>
+    </div>
+  </footer>
+
+  <script src="/westgarmusicpublishing/content.js"></script>
+  <script src="/westgarmusicpublishing/wmp.js"></script>
+</body>
+</html>
