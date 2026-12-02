@@ -166,6 +166,40 @@ a:hover { color: var(--muted); }
 }
 .row-plate.has-logo { box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--plate-edge) 55%, transparent); }
 .row-plate img { display: block; width: 88%; height: 84%; object-fit: contain; }
+
+/* Placeholder marks for divisions without a logo yet */
+.row-plate { --s: 112px; position: relative; overflow: hidden; }
+.row-plate.has-mark { display: flex; flex-direction: column; align-items: center; justify-content: center; color: #fff; }
+.mark-letters {
+  font-family: var(--sans); font-weight: 600; line-height: 1;
+  font-size: calc(var(--s) * 0.3); letter-spacing: 0.02em;
+}
+
+/* El Manin: the download bar from the peer-to-peer days, stuck forever near the end */
+.mark-bar {
+  display: grid; grid-template-columns: repeat(10, 1fr); gap: 2px;
+  width: 70%; height: calc(var(--s) * 0.1); margin-top: calc(var(--s) * 0.1);
+  padding: 2px; border: 1px solid rgba(255,255,255,.75); border-radius: 2px;
+}
+.mark-bar i { background: #fff; border-radius: 1px; }
+.mark-bar i:nth-child(n+9) { background: rgba(255,255,255,.22); }
+@media (prefers-reduced-motion: no-preference) {
+  .mark-bar i:nth-child(-n+8) { background: rgba(255,255,255,.22); animation: fillseg 80ms linear forwards; }
+  .mark-bar i:nth-child(1) { animation-delay: 500ms; }
+  .mark-bar i:nth-child(2) { animation-delay: 700ms; }
+  .mark-bar i:nth-child(3) { animation-delay: 850ms; }
+  .mark-bar i:nth-child(4) { animation-delay: 1250ms; }
+  .mark-bar i:nth-child(5) { animation-delay: 1400ms; }
+  .mark-bar i:nth-child(6) { animation-delay: 1900ms; }
+  .mark-bar i:nth-child(7) { animation-delay: 2600ms; }
+  .mark-bar i:nth-child(8) { animation-delay: 3800ms; }
+}
+@keyframes fillseg { to { background: #fff; } }
+
+/* Westgar Sound Company: letters over a volcano */
+.mark-volcano { justify-content: flex-start; padding-top: calc(var(--s) * 0.2); }
+.mark-volcano .mark-letters { font-size: calc(var(--s) * 0.24); letter-spacing: 0.06em; }
+.mark-mountain { position: absolute; left: 0; bottom: 0; width: 100%; height: auto; fill: #8E9298; }
 .row-name {
   font-family: var(--serif); font-size: clamp(28px, 3vw, 38px);
   line-height: 1.08; letter-spacing: -0.01em;
@@ -230,7 +264,7 @@ a.row-inner:focus-visible { outline-offset: -2px; }
   .band { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 20px; }
   .band-name { font-size: 13px; }
   .row-inner { grid-template-columns: 76px minmax(0, 1fr); gap: 6px 16px; padding-right: 8px; align-items: start; }
-  .row-plate { grid-row: 1 / span 3; width: 76px; height: 76px; }
+  .row-plate { grid-row: 1 / span 3; width: 76px; height: 76px; --s: 76px; }
   .row-desc { grid-column: 2; grid-row: auto; }
   .row-status { grid-column: 2; grid-row: auto; justify-self: start; margin-top: 8px; }
   .row:hover .row-plate { transform: none; }

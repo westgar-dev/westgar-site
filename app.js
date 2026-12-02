@@ -84,6 +84,21 @@
         if (d.logo) {
           var img = el("img"); img.src = d.logo; img.alt = ""; img.loading = "lazy";
           plate.appendChild(img);
+        } else if (d.mark) {
+          plate.classList.add("has-mark", "mark-" + d.mark.style);
+          plate.setAttribute("aria-hidden", "true");
+          plate.appendChild(el("span", "mark-letters", d.mark.letters));
+          if (d.mark.style === "download") {
+            var bar = el("span", "mark-bar");
+            for (var i = 0; i < 10; i++) bar.appendChild(el("i"));
+            plate.appendChild(bar);
+          } else if (d.mark.style === "volcano") {
+            var v = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+            v.setAttribute("viewBox", "0 0 100 36");
+            v.setAttribute("class", "mark-mountain");
+            v.innerHTML = '<path d="M0 36 L30 9 Q34 5.5 38 7.5 L44 11 L50 6.5 L56 10 Q63 5.5 67 9 L100 36 Z"/>';
+            plate.appendChild(v);
+          }
         }
         inner.appendChild(plate);
         inner.appendChild(el("span", "row-name", d.name));

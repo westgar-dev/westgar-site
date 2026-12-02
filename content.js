@@ -31,13 +31,17 @@ window.SITE = {
   //   detail - optional second color, drawn as a thin line under the main color
   //   logo   - optional mark shown in the division's square plate (images/divisions/)
   //   plate  - optional plate background behind the logo (defaults to `color`)
+  //   mark   - placeholder mark drawn in the plate when there is no logo yet:
+  //            { letters: "EM", style: "download" } or { letters: "WSC", style: "volcano" }
   divisions: [
     { id: "publishing", name: "Westgar Music Publishing", color: "#8E9298",
       logo: "images/divisions/publishing-mark.webp", plate: "#FBFBF8", url: null },
-    { id: "el-manin", name: "El Manin Records", color: "#D6402C", url: null },
+    { id: "el-manin", name: "El Manin Records", color: "#D6402C",
+      mark: { letters: "EM", style: "download" }, url: null },
     { id: "lycaste", name: "Lycaste Skinneri Studio", color: "#EEE6E8", edge: "#B5ABB0",
       logo: "images/divisions/lycaste-mark.webp", plate: "#CFC7CB", url: null },
-    { id: "westgar-sound", name: "Westgar Sound Company", color: "#4D4E50", url: null }
+    { id: "westgar-sound", name: "Westgar Sound Company", color: "#4D4E50",
+      mark: { letters: "WSC", style: "volcano" }, url: null }
   ],
 
   text: {
