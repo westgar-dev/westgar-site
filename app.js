@@ -26,6 +26,13 @@
     return n;
   }
 
+  function paint(node, d) {
+    node.style.setProperty("--c", d.color);
+    node.style.setProperty("--edge", d.edge || "transparent");
+    node.style.setProperty("--detail", d.detail || d.color);
+    node.style.setProperty("--tint", d.edge || d.color);
+  }
+
   function render(lang) {
     var t = S.text[lang] || S.text[S.defaultLang];
 
@@ -45,7 +52,7 @@
     if (stripe) {
       stripe.innerHTML = "";
       S.divisions.forEach(function (d) {
-        var seg = el("span"); seg.style.background = d.color; stripe.appendChild(seg);
+        var seg = el("span"); paint(seg, d); stripe.appendChild(seg);
       });
     }
 
@@ -55,7 +62,7 @@
       S.divisions.forEach(function (d) {
         var a = el("a", "band-seg");
         a.href = "#div-" + d.id;
-        a.style.setProperty("--c", d.color);
+        paint(a, d);
         a.appendChild(el("span", "band-bar"));
         a.appendChild(el("span", "band-name", d.name));
         band.appendChild(a);
@@ -68,7 +75,7 @@
       S.divisions.forEach(function (d) {
         var li = el("li", "row");
         li.id = "div-" + d.id;
-        li.style.setProperty("--c", d.color);
+        paint(li, d);
         var inner = d.url ? el("a", "row-inner") : el("div", "row-inner");
         if (d.url) inner.href = d.url;
         inner.appendChild(el("span", "row-tab"));

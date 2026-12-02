@@ -25,13 +25,15 @@ window.SITE = {
   email: "info@westgar.net", // TODO: confirm the address you want public
   city: "Los Angeles, California",
 
-  // `color` is each division's signature color, used for its tab and the
-  // striped band at the top of the page. Any hex color works.
+  // Division colors (used for the band, the top stripe and each row's tab):
+  //   color  - the main color
+  //   edge   - optional thin outline, for very light colors that need one to show
+  //   detail - optional second color, drawn as a thin line under the main color
   divisions: [
-    { id: "publishing", name: "Westgar Music Publishing", color: "#2D3FA0", url: null },
-    { id: "el-manin", name: "El Manin Records", color: "#B8302F", url: null },
-    { id: "lycaste", name: "Lycaste Skinneri Studio", color: "#A8487E", url: null },
-    { id: "westgar-sound", name: "Westgar Sound Company", color: "#C98E1C", url: null }
+    { id: "publishing", name: "Westgar Music Publishing", color: "#8E9298", url: null },
+    { id: "el-manin", name: "El Manin Records", color: "#D6402C", url: null },
+    { id: "lycaste", name: "Lycaste Skinneri Studio", color: "#EEE6E8", edge: "#B5ABB0", url: null },
+    { id: "westgar-sound", name: "Westgar Sound Company", color: "#33363C", detail: "#C98E1C", url: null }
   ],
 
   text: {

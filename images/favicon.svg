@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <rect width="64" height="64" rx="12" fill="#F4F5F1"/>
   <text x="32" y="42" text-anchor="middle" font-family="Georgia, 'Times New Roman', serif" font-size="40" fill="#171B26">W</text>
-  <rect x="8" y="50" width="11" height="6" fill="#2D3FA0"/>
-  <rect x="20.5" y="50" width="11" height="6" fill="#B8302F"/>
-  <rect x="33" y="50" width="11" height="6" fill="#A8487E"/>
-  <rect x="45.5" y="50" width="10.5" height="6" fill="#C98E1C"/>
+  <rect x="8" y="50" width="11" height="6" fill="#8E9298"/>
+  <rect x="20.5" y="50" width="11" height="6" fill="#D6402C"/>
+  <rect x="33.5" y="50.5" width="10" height="5" fill="#EEE6E8" stroke="#B5ABB0" stroke-width="1"/>
+  <rect x="45.5" y="50" width="10.5" height="6" fill="#33363C"/>
+  <rect x="45.5" y="54.5" width="10.5" height="1.5" fill="#C98E1C"/>
 </svg>
