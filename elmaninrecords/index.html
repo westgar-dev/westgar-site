@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>El Manin Records</title>
+  <meta name="description" content="El Manin Records is an independent label from Los Angeles looking for badass pop and badass rock. Send us your demo.">
+  <meta property="og:title" content="El Manin Records">
+  <meta property="og:description" content="Badass pop. Badass rock. Send us your demo.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://westgar.net/elmaninrecords/">
+  <meta name="theme-color" content="#D6402C">
+  <link rel="icon" href="/elmaninrecords/images/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="/fonts/bricolage-grotesque-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/silkscreen-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/elmaninrecords/emr.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="brand" href="/elmaninrecords/" aria-label="El Manin Records home">
+        <span class="brand-em">EM</span>
+        <span class="brand-bar" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span>
+      </a>
+      <nav class="nav" aria-label="Main">
+        <a href="#sound" data-t="navSound">The sound</a>
+        <a href="#label" data-t="navLabel">The label</a>
+        <a href="#roster" data-t="navRoster">Roster</a>
+        <a href="#demos" class="nav-cta" data-t="navDemos">Send a demo</a>
+        <div class="lang" id="lang" hidden></div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="wrap hero-inner">
+        <div class="hero-copy">
+          <h1 id="hero-title" class="hero-title">
+            <span class="ht-line" data-t="heroTop">Badass pop.</span>
+            <span class="ht-line ht-alt" data-t="heroBottom">Badass rock.</span>
+          </h1>
+          <p class="hero-line" data-t="heroLine"></p>
+          <a class="btn btn-ink" href="#demos" data-t="heroCta">Send your demo</a>
+        </div>
+
+        <div class="win" role="group" aria-label="Downloads">
+          <div class="win-bar">
+            <span class="win-dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="win-title" data-t="winTitle">El Manin Downloads</span>
+          </div>
+          <ul class="dl" id="downloads"></ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="sound" class="band band-ink" aria-labelledby="sound-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="sound-title" class="title" data-t="soundTitle">The sound</h2>
+          <p class="intro" data-t="soundIntro"></p>
+        </div>
+        <ul class="lanes" id="lanes"></ul>
+      </div>
+    </section>
+
+    <section id="label" class="band band-yellow" aria-labelledby="label-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="label-title" class="title" data-t="labelTitle">The label</h2>
+          <p class="intro" data-t="labelIntro"></p>
+        </div>
+        <ul class="offers" id="offers"></ul>
+      </div>
+    </section>
+
+    <section id="roster" class="band band-red" aria-labelledby="roster-title">
+      <div class="wrap">
+        <div class="head">
+          <h2 id="roster-title" class="title" data-t="rosterTitle">Roster</h2>
+          <p class="intro" id="roster-intro"></p>
+        </div>
+        <ul class="roster" id="roster-list"></ul>
+      </div>
+    </section>
+
+    <section id="demos" class="band band-ink" aria-labelledby="demos-title">
+      <div class="wrap demos">
+        <div class="head">
+          <h2 id="demos-title" class="title" data-t="demosTitle">Send a demo</h2>
+          <p class="intro" data-t="demosIntro"></p>
+        </div>
+        <form class="form" id="form-demo" novalidate>
+          <p class="form-error" role="alert" hidden></p>
+          <div class="grid">
+            <label class="field"><span data-t="fArtist"></span><input name="artist" required></label>
+            <label class="field"><span data-t="fName"></span><input name="name" autocomplete="name" required></label>
+            <label class="field"><span data-t="fEmail"></span><input name="email" type="email" autocomplete="email" required></label>
+            <label class="field"><span data-t="fCity" data-optional></span><input name="city" autocomplete="address-level2"></label>
+            <label class="field"><span data-t="fGenre"></span><select name="genre" id="genre-select" required></select></label>
+            <label class="field"><span data-t="fSocials" data-optional></span><input name="socials" data-ph="fSocialsHint"></label>
+            <label class="field field-wide"><span data-t="fLink"></span><input name="link" type="url" inputmode="url" required data-ph="fLinkHint"></label>
+            <label class="field field-wide"><span data-t="fPitch" data-optional></span><input name="pitch" maxlength="160"></label>
+            <label class="check field-wide"><input type="checkbox" name="rights" required><span data-t="fRights"></span></label>
+          </div>
+          <div class="form-foot">
+            <button class="btn btn-red" type="submit" data-t="send">Write the demo email</button>
+            <p class="sent" hidden></p>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <div class="wrap foot-inner">
+      <p><span data-t="footerDivision">El Manin Records is a division of</span> <a href="/" class="westgar-link"><img src="/images/westgar-wordmark.svg" alt="Westgar" width="73" height="18"></a></p>
+      <p>© <span id="year">2026</span> El Manin Records. <span data-t="footerRights">All rights reserved.</span></p>
+    </div>
+  </footer>
+
+  <script src="/elmaninrecords/content.js"></script>
+  <script src="/elmaninrecords/emr.js"></script>
+</body>
+</html>
