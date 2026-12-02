@@ -27,7 +27,7 @@ window.WMP = {
   //   image - a square photo or artwork for the artist heading (put files in
   //           westgarmusicpublishing/images/artists/), or null for the placeholder
   artists: {
-    chipi: { name: "Jose 'Chipi' Estrada", image: null, spotify: "https://open.spotify.com/artist/3pIvwghSucBVbwWmtRfe1v" },
+    chipi: { name: "Jose 'Chipi' Estrada", image: "/westgarmusicpublishing/images/artists/chipi.jpg", spotify: "https://open.spotify.com/artist/3pIvwghSucBVbwWmtRfe1v" },
     sise:  { name: "Sis\u00e9", image: null, spotify: "https://open.spotify.com/artist/7k0R5NCQTlni4O8lNJohrF" },
     lostmustangs: { name: "The Lost Mustangs", image: null, spotify: null }
   },
@@ -49,11 +49,11 @@ window.WMP = {
     { title: "Planets Volume 2", artist: "sise", type: "Single", year: 2025, tracks: 3, cover: null, link: null, clearance: null },
     { title: "Planets Volume 1", artist: "sise", type: "EP", year: 2024, tracks: 5, cover: null, link: null, clearance: null },
     { title: "Saturn's Rings", artist: "sise", type: "Single", year: 2024, tracks: 1, cover: null, link: null, clearance: null },
-    { title: "Home", artist: "chipi", with: "ELATA", type: "Single", year: 2024, tracks: 1, cover: null, link: null, clearance: null },
-    { title: "Esperanza", artist: "chipi", with: "Juan Abella", type: "Single", year: 2023, tracks: 1, cover: null, link: null, clearance: null },
-    { title: "Nankurunaisa", artist: "chipi", type: "Single", year: 2023, tracks: 1, cover: null, link: null, clearance: null },
-    { title: "De Tierra a Polvo", artist: "chipi", type: "Single", year: 2020, tracks: 1, cover: null, link: null, clearance: null },
-    { title: "Jaloguin", subtitle: "Original Motion Picture Soundtrack", artist: "chipi", type: "EP", year: 2020, tracks: 5, cover: null, link: null, clearance: null },
+    { title: "Home", artist: "chipi", with: "ELATA", type: "Single", year: 2024, tracks: 1, cover: "/westgarmusicpublishing/images/covers/home.jpg", link: "https://open.spotify.com/album/2QF9TvKxLEafXi96GYCUsE", clearance: null },
+    { title: "Esperanza", artist: "chipi", with: "Juan Abella", type: "Single", year: 2023, tracks: 1, cover: "/westgarmusicpublishing/images/covers/esperanza.jpg", link: "https://open.spotify.com/album/4AiP1PcfG7kWLiMckb8TsR", clearance: null },
+    { title: "Nankurunaisa", artist: "chipi", type: "Single", year: 2023, tracks: 1, cover: "/westgarmusicpublishing/images/covers/nankurunaisa.jpg", link: "https://open.spotify.com/album/5KKMkemPPF46vf6qIpHZw7", clearance: null },
+    { title: "De Tierra a Polvo", artist: "chipi", type: "Single", year: 2020, tracks: 1, cover: "/westgarmusicpublishing/images/covers/de-tierra-a-polvo.jpg", link: "https://open.spotify.com/album/7sS5EZgeBbTiqMWXdQKPWK", clearance: null },
+    { title: "Jaloguin", subtitle: "Original Motion Picture Soundtrack", artist: "chipi", type: "EP", year: 2020, tracks: 5, cover: "/westgarmusicpublishing/images/covers/jaloguin.jpg", link: "https://open.spotify.com/album/6WpxgEQBmJTjBlmrTa5rJF", clearance: null },
     { title: "Death Spinner", subtitle: "Original Motion Picture Soundtrack", artist: "chipi", type: "EP", year: 2018, tracks: 4, cover: null, link: null, clearance: null },
     { title: "Metaphora", subtitle: "Original Animated Film Soundtrack", artist: "chipi", type: "Single", year: 2015, tracks: 1, cover: null, link: null, clearance: null },
     { title: "El Fin de P", subtitle: "Original Motion Picture Soundtrack", artist: "chipi", type: "EP", year: 2014, tracks: 4, cover: null, link: null, clearance: null },

@@ -45,7 +45,7 @@ window.SITE = {
     { id: "lycaste", name: "Lycaste Skinneri Studio", color: "#EEE6E8", edge: "#B5ABB0",
       logo: "images/divisions/lycaste-mark.webp", plate: "#CFC7CB", url: null },
     { id: "westgar-sound", name: "Westgar Sound Company", color: "#4D4E50",
-      mark: { letters: "WSC", style: "volcano" }, url: null }
+      mark: { letters: "WSC", style: "volcano" }, url: "/westgarsoundcompany/" }
   ],
 
   text: {
