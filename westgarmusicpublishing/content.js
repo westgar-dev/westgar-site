@@ -20,8 +20,7 @@ window.WMP = {
   defaultLang: "en",
   languages: ["en"],
 
-  // TODO: create this address (or an alias) in Google Workspace before launch
-  email: "publishing@westgar.net",
+  email: "jestrada@westgar.net",
 
   // Recording artists whose releases are in the catalog.
   //   image - a square photo or artwork for the artist heading (put files in

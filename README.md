@@ -22,3 +22,6 @@ Static site for Westgar and its divisions (El Manin Records, Sixth State Studios
 6. Once Cloudflare says Active: send and receive a test email on the westgar.net Workspace account.
 7. Attach `westgar.net` as a custom domain on the Worker; add a proxied `www` record and a redirect rule www to root (301).
 8. After a few days of everything working, retire the Wix site.
+
+## Redirects
+- `_redirects` sends the old westgar.net/westgarsoundcompany/ addresses to https://westgarsoundcompany.com (301). Westgar Sound Company lives in its own repo, westgar-dev/westgarsoundcompany-site.

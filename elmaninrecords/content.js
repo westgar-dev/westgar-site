@@ -16,8 +16,7 @@ window.EMR = {
   defaultLang: "en",
   languages: ["en"],
 
-  // TODO: confirm which address demo submissions should go to
-  email: "info@westgar.net",
+  email: "jestrada@westgar.net",
 
   roster: [
     { name: "Jose 'Chipi' Estrada", scrawl: "8 releases!!", disc: "gold", link: "https://open.spotify.com/artist/3pIvwghSucBVbwWmtRfe1v" },
