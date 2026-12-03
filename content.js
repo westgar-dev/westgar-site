@@ -26,7 +26,7 @@ window.SITE = {
   layout: "carousel",
 
   // Shared across languages
-  email: "jestrada@westgar.net",
+  email: "info@westgar.net",
   city: "Los Angeles, California",
 
   // Division colors (used for the band, the top stripe and each row's tab):

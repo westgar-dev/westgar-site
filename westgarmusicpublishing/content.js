@@ -20,7 +20,7 @@ window.WMP = {
   defaultLang: "en",
   languages: ["en"],
 
-  email: "jestrada@westgar.net",
+  email: "publishing@westgar.net",
 
   // Recording artists whose releases are in the catalog.
   //   image - a square photo or artwork for the artist heading (put files in
