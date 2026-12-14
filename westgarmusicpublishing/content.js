@@ -109,8 +109,8 @@ window.WMP = {
       // Optional one-line description under each artist's name (keys match `artists`)
       artistBios: {
         chipi: "",
-        sise: "",
-        lostmustangs: ""
+        sise: "An ambient music project.",
+        lostmustangs: "An Americana, country and folk band."
       },
       releasesWith: "with",
       releasesSongs: "songs",
@@ -129,7 +129,7 @@ window.WMP = {
       writersIntro: "The writers whose work we publish and represent.",
       writerBios: {
         chipi:
-          "Film composer and music producer writing since 2011, across feature film, games, advertising, podcasts and production libraries, with filmmakers around the world."
+          "Film composer and music producer writing across feature film, games, advertising, podcasts and production libraries, with filmmakers around the world."
       },
       writerLink: "Visit site",
       writerRegistered: "Registered as",
