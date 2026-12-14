@@ -47,7 +47,7 @@ window.WMP = {
   releases: [
     { title: "Planets Volume 2", artist: "sise", type: "Single", year: 2025, tracks: 3, cover: "/westgarmusicpublishing/images/covers/planets-volume-2.jpg", link: null, clearance: null },
     { title: "Planets Volume 1", artist: "sise", type: "EP", year: 2024, tracks: 5, cover: "/westgarmusicpublishing/images/covers/planets-volume-1.jpg", link: null, clearance: null },
-    { title: "Saturn's Rings", artist: "sise", type: "Single", year: 2024, tracks: 1, cover: null, link: null, clearance: null },
+    { title: "Saturn's Rings", artist: "sise", type: "Single", year: 2024, tracks: 1, cover: "/westgarmusicpublishing/images/covers/saturns-rings.jpg", link: null, clearance: null },
     { title: "Home", artist: "chipi", with: "ELATA", type: "Single", year: 2024, tracks: 1, cover: "/westgarmusicpublishing/images/covers/home.jpg", link: "https://open.spotify.com/album/2QF9TvKxLEafXi96GYCUsE", clearance: null },
     { title: "Esperanza", artist: "chipi", with: "Juan Abella", type: "Single", year: 2023, tracks: 1, cover: "/westgarmusicpublishing/images/covers/esperanza.jpg", link: "https://open.spotify.com/album/4AiP1PcfG7kWLiMckb8TsR", clearance: null },
     { title: "Nankurunaisa", artist: "chipi", type: "Single", year: 2023, tracks: 1, cover: "/westgarmusicpublishing/images/covers/nankurunaisa.jpg", link: "https://open.spotify.com/album/5KKMkemPPF46vf6qIpHZw7", clearance: null },
