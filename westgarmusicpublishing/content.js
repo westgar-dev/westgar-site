@@ -109,8 +109,8 @@ window.WMP = {
       // Optional one-line description under each artist's name (keys match `artists`)
       artistBios: {
         chipi: "",
-        sise: "An ambient music project.",
-        lostmustangs: "An Americana, country and folk band."
+        sise: "Ambient music that drifts between planets, slow and weightless.",
+        lostmustangs: "Americana, country and folk with dust on its boots and a long road ahead."
       },
       releasesWith: "with",
       releasesSongs: "songs",
