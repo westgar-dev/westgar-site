@@ -60,26 +60,26 @@ window.SITE = {
       navContact: "Contact",
 
       heroLine:
-        "A Los Angeles company in music and sound for picture, and the home of four independent divisions.",
+        "A Los Angeles company in music and sound, and the home of four independent divisions.",
 
       directoryTitle: "Divisions",
-      directoryNote: "Each division works under its own name. Their sites are on the way.",
+      directoryNote: "Each division works under its own name and has its own site.",
       comingSoon: "Site coming soon",
       visit: "Visit site",
       previous: "Previous division",
       next: "Next division",
 
       divisionText: {
-        "publishing": "Music publishing: catalog, licensing and sync for film, television, games and advertising.",
-        "el-manin": "Independent record label.",
-        "sixth-state": "Recording and music production studio.",
-        "westgar-sound": "Sound for picture: editorial, design and mixing for film, series and games."
+        "publishing": "Publishing, licensing and sync for film, television, games and advertising.",
+        "el-manin": "An independent label looking for great artists, in any genre, with deals built around each project.",
+        "sixth-state": "A private studio. An independent land to record, write, mix and create.",
+        "westgar-sound": "Sound for picture: supervision, editorial, design and mixing for film, series and games."
       },
 
       aboutTitle: "About",
       aboutBody: [
-        "Westgar brings together music publishing, records, studio production and post-production sound under one company.",
-        "The divisions share people, rooms and standards, and each keeps its own focus and its own name."
+        "Westgar is an independent music and sound company in Los Angeles.",
+        "It brings together a music publisher, a record label, a private studio and a post-production sound company. Each one keeps its own name and focus, and they share the same people, rooms and standards."
       ],
 
       contactTitle: "Contact",

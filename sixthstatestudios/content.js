@@ -16,14 +16,14 @@ window.SSS = {
       langName: "English",
       pageTitle: "Sixth State Studios",
       metaDescription:
-        "Sixth State Studios is Westgar's private studio in West Hollywood, where its records, scores and sound are made.",
+        "Sixth State Studios is a private studio where records, scores and sound are made.",
 
       eyebrow: "A Westgar studio",
       // The name: El Sexto Estado de Los Altos, the sixth state Quetzaltenango and its region
       // declared when they tried to stand apart from Guatemala.
       title: "Sixth State Studios",
       line: "An independent land to record, write, mix and create.",
-      facts: ["West Hollywood, California", "Private studio", "Not open for bookings"],
+      facts: ["Los Angeles, California", "Private studio", "Not open for bookings"],
 
       madeHere: "Made here",
       madeHereLinks: [
