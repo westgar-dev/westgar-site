@@ -63,7 +63,6 @@ window.SITE = {
         "A Los Angeles company in music and sound, and the home of four independent divisions.",
 
       directoryTitle: "Divisions",
-      directoryNote: "Each division works under its own name and has its own site.",
       comingSoon: "Site coming soon",
       visit: "Visit site",
       previous: "Previous division",
@@ -79,7 +78,8 @@ window.SITE = {
       aboutTitle: "About",
       aboutBody: [
         "Westgar is an independent music and sound company in Los Angeles.",
-        "It brings together a music publisher, a record label, a private studio and a post-production sound company. Each one keeps its own name and focus, and they share the same people, rooms and standards."
+        "It brings together a music publisher, a record label, a private studio and a post-production sound company.",
+        "Founded by composer and re-recording mixer Jose \"Chipi\" Estrada."
       ],
 
       contactTitle: "Contact",
