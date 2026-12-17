@@ -40,10 +40,10 @@ window.EMR = {
       tabChat: "Chat",
 
       searchLabel: "Search",
-      searchQuery: "artists with something loud to say",
+      searchQuery: "artists with something real to say",
       searchButton: "Search",
       heroTitle: "El Manin Records",
-      heroLine: "An independent label from Los Angeles, looking for artists with something loud to say.",
+      heroLine: "An independent label from Los Angeles, looking for artists with something real to say.",
       heroCta: "Send your demo",
       heroNoDemo: "Don't have a demo?",
       cdHero: "El Manin Records",
