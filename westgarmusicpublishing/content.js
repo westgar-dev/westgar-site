@@ -45,16 +45,16 @@ window.WMP = {
   //   clearance - "one-stop", "co-published" or null (shows no label)
   //   upcoming  - true for a release that isn't out yet: shows "Coming soon" instead of a year, no link
   releases: [
-    { title: "Planets Volume 2", artist: "sise", type: "Single", year: 2025, tracks: 3, cover: "/westgarmusicpublishing/images/covers/planets-volume-2.jpg", link: null, clearance: null },
-    { title: "Planets Volume 1", artist: "sise", type: "EP", year: 2024, tracks: 5, cover: "/westgarmusicpublishing/images/covers/planets-volume-1.jpg", link: null, clearance: null },
-    { title: "Saturn's Rings", artist: "sise", type: "Single", year: 2024, tracks: 1, cover: "/westgarmusicpublishing/images/covers/saturns-rings.jpg", link: null, clearance: null },
+    { title: "Planets Volume 2", artist: "sise", type: "Single", year: 2025, tracks: 3, cover: "/westgarmusicpublishing/images/covers/planets-volume-2.jpg", link: "https://www.youtube.com/playlist?list=OLAK5uy_mW6GBmHSM30k9P_gYSnuJ27oO1ntImbWc", clearance: null },
+    { title: "Planets Volume 1", artist: "sise", type: "EP", year: 2024, tracks: 5, cover: "/westgarmusicpublishing/images/covers/planets-volume-1.jpg", link: "https://www.youtube.com/playlist?list=OLAK5uy_mEAtsE1W0-GKnF0dzEtcFFlnse_2rCp7c", clearance: null },
+    { title: "Saturn's Rings", artist: "sise", type: "Single", year: 2024, tracks: 1, cover: "/westgarmusicpublishing/images/covers/saturns-rings.jpg", link: "https://www.youtube.com/playlist?list=OLAK5uy_ktqGdi2Pxu36o79YiRhByzz0W_2RQdCzU", clearance: null },
     { title: "Home", artist: "chipi", with: "ELATA", type: "Single", year: 2024, tracks: 1, cover: "/westgarmusicpublishing/images/covers/home.jpg", link: "https://open.spotify.com/album/2QF9TvKxLEafXi96GYCUsE", clearance: null },
     { title: "Esperanza", artist: "chipi", with: "Juan Abella", type: "Single", year: 2023, tracks: 1, cover: "/westgarmusicpublishing/images/covers/esperanza.jpg", link: "https://open.spotify.com/album/4AiP1PcfG7kWLiMckb8TsR", clearance: null },
     { title: "Nankurunaisa", artist: "chipi", type: "Single", year: 2023, tracks: 1, cover: "/westgarmusicpublishing/images/covers/nankurunaisa.jpg", link: "https://open.spotify.com/album/5KKMkemPPF46vf6qIpHZw7", clearance: null },
     { title: "De Tierra a Polvo", artist: "chipi", type: "Single", year: 2020, tracks: 1, cover: "/westgarmusicpublishing/images/covers/de-tierra-a-polvo.jpg", link: "https://open.spotify.com/album/7sS5EZgeBbTiqMWXdQKPWK", clearance: null },
     { title: "Jaloguin", subtitle: "Original Motion Picture Soundtrack", artist: "chipi", type: "EP", year: 2020, tracks: 5, cover: "/westgarmusicpublishing/images/covers/jaloguin.jpg", link: "https://open.spotify.com/album/6WpxgEQBmJTjBlmrTa5rJF", clearance: null },
     { title: "Death Spinner", subtitle: "Original Motion Picture Soundtrack", artist: "chipi", type: "EP", year: 2018, tracks: 4, cover: null, link: null, clearance: null },
-    { title: "Metaphora", subtitle: "Original Animated Film Soundtrack", artist: "chipi", type: "Single", year: 2015, tracks: 1, cover: null, link: null, clearance: null },
+    { title: "Metaphora", subtitle: "Original Animated Film Soundtrack", artist: "chipi", type: "Single", year: 2015, tracks: 1, cover: "/westgarmusicpublishing/images/covers/metaphora.jpg", link: "https://www.youtube.com/watch?v=4BxguFzkRSQ", clearance: null },
     { title: "El Fin de P", subtitle: "Original Motion Picture Soundtrack", artist: "chipi", type: "EP", year: 2014, tracks: 4, cover: null, link: null, clearance: null },
     { title: "Upcoming EP", artist: "lostmustangs", type: "EP", year: null, tracks: null, cover: null, link: null, clearance: null, upcoming: true }
   ],
@@ -97,7 +97,7 @@ window.WMP = {
       catalogTitle: "Catalog",
       catalogIntro:
         "Releases published by Westgar Music Publishing, from film and animation scores to singles.",
-      releasesListen: "Listen on Spotify",
+      releasesListen: "Listen",
       releasesOne: "release",
       comingSoon: "Coming soon",
       upcomingOne: "upcoming release",
