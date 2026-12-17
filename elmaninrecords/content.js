@@ -73,11 +73,11 @@ window.EMR = {
 
       labelTitle: "The label",
       labelIntro: "Run by a producer, for artists. Services are tailored to each project, so you only take what you need.",
-      jcardSpine: "El Manin — the label",
+      jcardSpine: "El Manin Records · the label",
       sideA: "Side A",
       sideB: "Side B",
       offers: [
-        { name: "Production", text: "Hands-on, from a producer making records and scoring films since 2011." },
+        { name: "Production", text: "Hands-on, from a producer who makes records and scores films." },
         { name: "Recording", text: "Sessions at Sixth State Studios, our sister studio." },
         { name: "Release", text: "Every streaming service, with a plan for each release." },
         { name: "Publishing", text: "Through Westgar Music Publishing, including sync for film, TV and games." }
