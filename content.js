@@ -38,14 +38,14 @@ window.SITE = {
   //   mark   - placeholder mark drawn in the plate when there is no logo yet:
   //            { letters: "EM", style: "cdbar" } (also "cd", "window", "download"), { letters: "WSC", style: "volcano" } or { style: "ram" }
   divisions: [
+    { id: "westgar-sound", name: "Westgar Sound Company", color: "#4D4E50",
+      mark: { letters: "WSC", style: "volcano" }, url: "https://westgarsoundcompany.com" },
     { id: "publishing", name: "Westgar Music Publishing", color: "#8E9298",
       logo: "images/divisions/publishing-mark.webp", plate: "#FBFBF8", url: "/westgarmusicpublishing/" },
     { id: "el-manin", name: "El Manin Records", color: "#5E7D5A",
       mark: { letters: "EM", style: "cdbar" }, url: "/elmaninrecords/" },
     { id: "sixth-state", name: "Sixth State Studios", color: "#56708C", detail: "#A0544D",
-      mark: { style: "ram" }, plate: "#F4F1EA", url: "/sixthstatestudios/" },
-    { id: "westgar-sound", name: "Westgar Sound Company", color: "#4D4E50",
-      mark: { letters: "WSC", style: "volcano" }, url: "https://westgarsoundcompany.com" }
+      mark: { style: "ram" }, plate: "#F4F1EA", url: "/sixthstatestudios/" }
   ],
 
   text: {
