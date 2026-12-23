@@ -101,8 +101,6 @@
     if (withWho) a.appendChild(el("span", "release-artist", t.releasesWith + " " + withWho));
     var count = r.tracks ? " \u00b7 " + r.tracks + " " + (r.tracks === 1 ? t.releasesSong : t.releasesSongs) : "";
     a.appendChild(el("span", "release-meta", r.type + " \u00b7 " + (r.upcoming ? t.comingSoon : r.year) + count));
-    var who = artist.name + (withWho ? " " + t.releasesWith + " " + withWho : "");
-    if (href) a.setAttribute("aria-label", r.title + ", " + who + ". " + t.releasesListen);
     li.appendChild(a);
     return li;
   }

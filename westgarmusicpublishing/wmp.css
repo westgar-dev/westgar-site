@@ -12,6 +12,7 @@
   --ink: #26282D;
   --graphite: #6E7178;
   --soft: #8E9298;
+  --soft-text: #686C72; /* --soft darkened to pass AA contrast for text */
   --rule: #DCDDD8;
   --staff: #E4E5E0;
   --field: #FFFFFF;
@@ -129,7 +130,7 @@ a:hover { color: var(--graphite); }
 .artist-info { min-width: 0; }
 .artist-name { margin: 0; font-weight: 300; font-size: clamp(28px, 3vw, 40px); line-height: 1.1; letter-spacing: 0.005em; }
 .artist-bio { margin: 6px 0 0; color: var(--graphite); font-size: 15px; max-width: 52ch; }
-.artist-meta { margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; color: var(--soft); font-size: 14px; letter-spacing: 0.04em; }
+.artist-meta { margin: 8px 0 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 16px; color: var(--soft-text); font-size: 14px; letter-spacing: 0.04em; }
 .artist-link { color: var(--ink); }
 
 .fold-toggle {
@@ -166,11 +167,11 @@ a:hover { color: var(--graphite); }
 .cover-staff i { display: block; height: 1px; background: #DADBD5; }
 .cover-title { position: relative; font-weight: 300; font-size: 19px; line-height: 1.15; color: var(--ink); }
 .cover-ph.is-upcoming { background: transparent; box-shadow: inset 0 0 0 1px var(--soft); background-image: repeating-linear-gradient(135deg, transparent 0 9px, rgba(142,146,152,.10) 9px 10px); }
-.cover-year { position: relative; margin-top: 4px; font-size: 12px; letter-spacing: 0.08em; color: var(--soft); }
+.cover-year { position: relative; margin-top: 4px; font-size: 12px; letter-spacing: 0.08em; color: var(--soft-text); }
 .release-title { font-weight: 400; font-size: 17px; line-height: 1.25; }
 .release-sub { font-size: 13px; color: var(--graphite); line-height: 1.35; }
 .release-artist { font-size: 14px; color: var(--graphite); margin-top: 2px; }
-.release-meta { font-size: 13px; color: var(--soft); }
+.release-meta { font-size: 13px; color: var(--soft-text); }
 .clearance {
   position: absolute; top: 10px; left: 10px; z-index: 1;
   font-size: 11px; letter-spacing: 0.06em; padding: 4px 9px; border-radius: 999px;
@@ -190,7 +191,7 @@ a.release-inner:hover .release-title { text-decoration: underline; text-underlin
 }
 .track-title { font-weight: 400; font-size: 19px; }
 .track-meta { color: var(--graphite); font-size: 15px; }
-.track-len { color: var(--soft); font-size: 15px; font-variant-numeric: tabular-nums; }
+.track-len { color: var(--soft-text); font-size: 15px; font-variant-numeric: tabular-nums; }
 .track-listen { font-size: 15px; }
 
 /* Writers */
@@ -199,7 +200,7 @@ a.release-inner:hover .release-title { text-decoration: underline; text-underlin
 .writer h3 { margin: 0; font-weight: 300; font-size: 26px; line-height: 1.15; }
 .writer-role { margin: 4px 0 12px; color: var(--graphite); font-size: 15px; letter-spacing: 0.04em; }
 .writer-bio { margin: 0 0 12px; font-size: 16px; max-width: 46ch; }
-.writer-reg { margin: 0 0 12px; font-size: 14px; color: var(--soft); letter-spacing: 0.02em; }
+.writer-reg { margin: 0 0 12px; font-size: 14px; color: var(--soft-text); letter-spacing: 0.02em; }
 .writer a { font-size: 15px; }
 
 /* Forms */
@@ -207,7 +208,7 @@ a.release-inner:hover .release-title { text-decoration: underline; text-underlin
 .grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 20px; }
 .field { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: var(--graphite); letter-spacing: 0.02em; }
 .field-wide { grid-column: 1 / -1; }
-.field .opt { color: var(--soft); font-size: 13px; }
+.field .opt { color: var(--soft-text); font-size: 13px; }
 .field input, .field select, .field textarea {
   font: 400 16px/1.4 var(--sans); color: var(--ink); background: var(--field);
   border: 1px solid var(--rule); border-radius: 3px; padding: 11px 12px; width: 100%;

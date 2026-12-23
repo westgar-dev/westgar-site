@@ -139,7 +139,7 @@
     (E.roster || []).forEach(function (a) {
       var li = el("li", "disc-item");
       var wrap = el(a.link ? "a" : "div");
-      if (a.link) { wrap.href = a.link; wrap.target = "_blank"; wrap.rel = "noopener"; wrap.setAttribute("aria-label", a.name + ", " + t.listen); }
+      if (a.link) { wrap.href = a.link; wrap.target = "_blank"; wrap.rel = "noopener"; }
       wrap.appendChild(disc(a.disc, a.name, a.scrawl));
       wrap.appendChild(el("p", "disc-meta", a.link ? t.listen : t.comingSoon));
       li.appendChild(wrap); ul.appendChild(li);

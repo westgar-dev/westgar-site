@@ -36,7 +36,7 @@ a:focus-visible { outline: 1px solid var(--ink); outline-offset: 4px; }
 
 .ram { width: 150px; height: auto; margin-bottom: 30px; color: var(--blue); --ram-gap: #FCFBF8; }
 @media (prefers-reduced-motion: no-preference) {
-  .ram { animation: breathe 9s ease-in-out infinite; }
+  .ram { animation: breathe 4.5s ease-in-out 1; } /* stops within 5s (WCAG 2.2.2) */
   .page > * { animation: rise 1.2s cubic-bezier(.2,.7,.2,1) both; }
   .page > :nth-child(2) { animation-delay: .1s; }
   .page > :nth-child(3) { animation-delay: .18s; }
